@@ -1,14 +1,40 @@
 name: Build PSP EBOOT
-on: [push, workflow_dispatch]
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:        # lets you press "Run workflow" manually in the Actions tab
+
+permissions:
+  contents: write           # needed to attach the build to a GitHub Release
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    container: ghcr.io/pspdev/pspdev:latest     # official PSP toolchain (PSPSDK) image
     steps:
-      - uses: actions/checkout@v4
-      - name: Compile with the official pspdev image
-        run: docker run --rm -v "$PWD":/src -w /src pspdev/pspdev:latest sh -c "command -v make >/dev/null || apk add --no-cache make; make"
-      - uses: actions/upload-artifact@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build EBOOT.PBP
+        run: make
+
+      - name: Package for the memory stick
+        run: |
+          mkdir -p dist/ArcaneEndless
+          cp EBOOT.PBP dist/ArcaneEndless/
+          ls -la dist/ArcaneEndless
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
         with:
           name: ArcaneEndless
-          path: EBOOT.PBP
-          if-no-files-found: error
+          path: dist/          # download, unzip, copy the ArcaneEndless folder to ms0:/PSP/GAME/
+
+      - name: Attach to release (tags like v1.0 only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/ArcaneEndless/EBOOT.PBP
