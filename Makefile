@@ -5,7 +5,7 @@ CFLAGS = -O2 -G0 -Wall -ffast-math
 CXXFLAGS = $(CFLAGS) -fno-exceptions -fno-rtti
 ASFLAGS = $(CFLAGS)
 
-LIBS = -lpspgu -lm
+LIBS = -lpspgu -lpsppower -lm
 EXTRA_TARGETS = EBOOT.PBP
 PSP_EBOOT_TITLE = Arcane Endless
 
