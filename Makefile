@@ -1,5 +1,5 @@
 TARGET = ArcaneEndless
-OBJS = game.o psp_main.o
+OBJS = src/game.o src/psp_main.o
 
 CFLAGS = -O2 -G0 -Wall -Wdouble-promotion -fsingle-precision-constant -ffunction-sections -fdata-sections
 CXXFLAGS = $(CFLAGS) -fno-exceptions -fno-rtti
