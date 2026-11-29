@@ -16,9 +16,16 @@ Static memory use is well under 1 MB (no malloc anywhere), so it is comfortable 
 - Menu: Up/Down rows, Left/Right change, X or Start begins.
 - Hidden: hold L+R and press Square on the menu to unlock everything.
 
-## Spells (all auto-cast)
-Magic Missile, Fireball, Frost Nova, Lightning, Arcane Orbs, Meteor Rain, Holy Ground.
-Spell levels have no cap. Passives: Power, Haste, Swiftness, Reach, Vitality, Magnet, Ward, Regen (also uncapped).
+## Spells (16, all auto-cast, no level cap)
+Magic Missile, Fireball, Frost Nova, Lightning, Arcane Orbs, Meteor Rain, Holy Ground,
+Wind Blades, Ice Lance, Poison Cloud, Void Singularity, Arcane Beam, Earth Spikes, Inferno Trail,
+Prism Burst, Spirit Guardians.
+Passives (also uncapped): Power, Haste, Swiftness, Reach, Vitality, Magnet, Ward, Regen.
+
+### Visual evolution
+Every spell has 5 visual tiers (reached at spell level 5, 12, 25 and 40). Each tier adds glow, longer trails,
+extra rings, sparks, branches or bigger shockwaves, so a maxed spell looks far more spectacular than a fresh one.
+The level-up card shows EVOLVES when the next level reaches a new tier, and FUSES when it crosses the entity cap.
 
 ## How lag is kept under control while power is unlimited
 - Every spell has an entity cap (e.g. Magic Missile 5 bolts, Fireball 3, Orbs 6, Lightning 8).
@@ -27,7 +34,11 @@ Spell levels have no cap. Passives: Power, Haste, Swiftness, Reach, Vitality, Ma
 - Cooldown, area and speed bonuses past a limit turn into damage instead of more casts / bigger shapes.
 - Pools are fixed size. If a pool is full, new projectiles merge into existing ones, extra gems merge value,
   and extra enemy spawns merge into gold-outlined elites (more HP, same cost).
-- Far-away enemies update every other frame. Rendering is flat colour rectangles, ~1000-1500 per frame at most.
+- Effect sizes are capped (clouds, holes, meteors, auras...). Anything over the cap becomes extra damage.
+- Far-away enemies update every other frame. Rendering is flat colour rectangles.
+- A render governor measures how many rectangles the last frame needed and automatically drops decorative
+  glow/trails (and thins rings and beams) when a frame gets heavy, then restores them. A hard cap keeps the
+  PSP display list from ever overflowing, even with all 16 spells maxed.
 
 ## Content
 - 6 characters with perks (unlocked by your best survival time): Elara, Kael, Mira, Zeph, Solene, Oryn.
@@ -43,4 +54,13 @@ Spell levels have no cap. Passives: Power, Haste, Swiftness, Reach, Vitality, Ma
 ## Files
 game.c / game.h  - all game logic and drawing (platform independent)
 psp_main.c       - PSP layer: GU sprite batching, controls, exit callback, 333 MHz clock
-test_main.c      - desktop bot test harness
+test_main.c      - desktop bot test harness (optional 5th arg = max out all spells to that level, godmode)
+render_test.c    - desktop tool that renders one frame to a PPM image to eyeball visuals
+
+## Building with GitHub (no local toolchain needed)
+1. Create a repo and upload the contents of this folder to its root (game.c, psp_main.c, Makefile, `.github/`, ...).
+2. Open the repo's Actions tab. The "Build PSP EBOOT" workflow runs on every push, or press "Run workflow".
+3. When it finishes, open the run and download the `ArcaneEndless` artifact (a zip).
+4. Copy the `ArcaneEndless` folder inside it to `ms0:/PSP/GAME/` on your memory stick.
+5. Optional: push a tag such as `v1.0` and the EBOOT is also attached to a GitHub Release.
+If the build fails, open the failed step's log and send me the error text.

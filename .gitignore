@@ -1,0 +1,15 @@
+# build output
+*.o
+*.elf
+*.prx
+*.SFO
+PARAM.SFO
+EBOOT.PBP
+dist/
+
+# desktop test builds and local save
+arcane_test
+t
+render
+*.ppm
+arcane.sav
