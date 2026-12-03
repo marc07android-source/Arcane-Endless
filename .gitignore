@@ -13,3 +13,6 @@ t
 render
 *.ppm
 arcane.sav
+atlas_dump
+render_test
+log.txt

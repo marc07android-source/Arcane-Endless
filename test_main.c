@@ -5,7 +5,12 @@
 #include <time.h>
 
 static long rects = 0, max_rects = 0;
+void dbg_log(const char *m) { (void)m; }
+void gfx_sprite(int x, int y, int w, int h, int u, int v, int uw, int vh, unsigned c, int fl) { (void)x; (void)y; (void)w; (void)h; (void)u; (void)v; (void)uw; (void)vh; (void)c; (void)fl; rects++; }
 void gfx_rect(int x, int y, int w, int h, unsigned c) { (void)x; (void)y; (void)w; (void)h; (void)c; rects++; }
+
+void gfx_blend(int m) { (void)m; }
+void gfx_smooth(int m) { (void)m; }
 
 int main(int argc, char **argv) {
     int ch = argc > 1 ? atoi(argv[1]) : 0;
