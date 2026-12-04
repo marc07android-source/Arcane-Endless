@@ -18,10 +18,15 @@ Local build: install the PSP toolchain (https://pspdev.github.io) and run `make`
 - Hidden: hold L+R and press Square on the menu to unlock everything.
 - Hold **L while launching** the game for SAFE MODE (222 MHz, no textures, flat shapes) if anything misbehaves.
 
-## Spells: 24 base spells + 8 combinations, all auto-cast and uncapped
-Magic Missile, Fireball, Frost Nova, Lightning, Arcane Orbs, Meteor Rain, Holy Ground, Wind Blades, Ice Lance,
-Poison Cloud, Void Singularity, Arcane Beam, Earth Spikes, Inferno Trail, Prism Burst, Spirit Guardians,
-Boomerang, Cyclone, Earthquake, Familiar, Death Scythes, Chain Lightning, Chrono Field, Soul Siphon.
+## Spells: 38 base spells + 8 combinations, all auto-cast and uncapped
+Arcane: Magic Missile, Arcane Orbs, Arcane Beam, Prism Burst, Familiar, Boomerang.
+Fire / ice / storm: Fireball, Frost Nova, Lightning, Chain Lightning, Meteor Rain, Ice Lance, Wind Blades, Cyclone, Earthquake, Earth Spikes, Inferno Trail.
+Poison / time: Poison Cloud, Chrono Field, Spirit Guardians, Death Scythes, Holy Ground.
+**Light:** Radiant Spears (spears of light fall from the sky), Divine Rays (rotating beams of light), Solar Orb (a drifting sun).
+**Darkness:** Umbral Lances (dark lances that curse foes), Eclipse (a black sun with a burning corona), Nightmare Tendrils.
+**Blood magic:** Blood Rite (pay life for a huge crimson nova), Hemorrhage (draining blood pools), Sanguine Lance (a spear that heals you), Soul Siphon.
+**Gravity:** Void Singularity, Gravity Crush (a ring that collapses into you and crushes), Cyclone.
+**Swords and scythes:** Spectral Swords (thrust in and out around you), Sword Rain, Flying Swords (fly out and return), Reaper Sweep (scythes sweep a full circle), Death Scythes.
 Passives: Power, Haste, Swiftness, Reach, Vitality, Magnet, Ward, Regen.
 
 ### The upgrade web (spell versions depend on the branches you grow)
@@ -57,14 +62,16 @@ The level-up card shows EVOLVES when the next level reaches a new tier, and FUSE
 - A render governor measures how many sprites the last frame needed and drops decorative glow/trails when a frame
   gets heavy, then restores them. Hard caps keep the PSP display list from ever overflowing.
 
-## Graphics (dark gothic)
-- All sprites (6 cloaked mages with glowing eyes, 8 monsters - blood bats, ghouls, skeleton knights, ghost lights,
-  flesh brutes, plague abominations, reapers, gargoyles - 5 bosses, 48 icons, 22 upgrade badges, tiles, props,
-  projectiles) are generated procedurally at start-up into one 512x256 texture atlas, then drawn as GPU sprites.
-- 5 grim stages with desaturated tiles, patches of different ground, animated props (dead trees, gravestones,
-  sarcophagi, gargoyles, braziers, skull pikes, frozen knights, eye plants, ritual stones), drifting fog banks,
-  ghost wisps / embers / ash, heavy vignette and a colour tint per stage.
-- Camera shake on bosses and big impacts, soft shadows, cold glow around the mage.
+## Graphics: dark magic
+- The world is dark. The mage carries a **magic lantern** that lights most of the screen but not all of it; far away it
+  fades to near black. Spells, souls, monster eyes and the lantern glow ON TOP of the darkness so they stand out.
+- A **magic circle** (like Magic Survival) turns under the mage. It grows and gains layers (inner hexagram ring,
+  outer ring, orbiting sparks) as your spells level up, and takes the colour of your strongest spell.
+- Monsters are small, simple dark silhouettes (bosses stay big) with glowing eyes. All art is generated in code.
+- Spells get more impressive with each of 5 tiers: more glow, trails, rings, forks (lightning branches into forking
+  white bolts), sparks and bigger shockwaves.
+- 5 grim stages (Cursed Hollow, Sunken Crypt, Ashen Battlefield, Frozen Sepulcher, Abyssal Rift) with fog, ghost wisps,
+  embers and ash. Hold L while launching for SAFE MODE (no textures, no darkness effects) if anything misbehaves.
 
 ## Content
 - 6 characters with perks (unlocked by your best survival time): Elara, Kael, Mira, Zeph, Solene, Oryn.
@@ -83,35 +90,3 @@ game.c / game.h  - game logic and drawing (platform independent)
 sprites.c / .h   - procedural pixel-art atlas generator
 psp_main.c       - PSP layer: GU sprite batching, controls, exit callback, log file
 test_main.c, render_test.c, atlas_dump.c - desktop tools (bot test, frame renderer, atlas viewer)
-
-## Dark Magic update
-
-**Look**
-- **Dark world, lamp-lit.** The scenery is dimmed and a darkness layer covers the screen. The mage carries a **magic lamp** that lights most of the screen (wider than tall, so the sides and corners close in first). The lamp flickers, and Dawnbreak flares it across the whole screen for a moment.
-- **Glow.** The renderer has two new calls, `gfx_blend` (additive light) and `gfx_smooth` (bilinear), implemented in `psp_main.c` with `GU_FIX` blending and `GU_LINEAR`. Spells, souls, eyes and the lamp are drawn as light on top of the darkness, so they stay visible in the gloom.
-- **Small, simple, dark monsters** (bosses unchanged): 16x16 silhouettes drawn 1:1, with hit boxes about 20 percent smaller. Eyes, wisps, cores and sacs glow in the dark.
-- **Magic circle** under the mage, tinted by the colour of your strongest spell. It adds layers as you level (hexagram, glyph ring at lvl 8, octagram at 18, a second hexagram at 32, outer ring with orbiting sparks at 48) and flares on every cast.
-- **Spells grow with their tier** (levels 1, 5, 12, 25, 40): bigger glow, trails and afterimages, sparks, rune circles around bolts and blasts, white-hot cores, forks on lightning, and so on.
-
-**New spells (9) and combos (3)**
-| Spell | What it does |
-|---|---|
-| Gravity Well | Pulls foes in, ticks, then collapses in a heavy implosion |
-| Light Spears | Spears of light fall from the sky onto enemies |
-| Dark Spears | Piercing shadow lances; hit foes are branded (take extra damage) |
-| Blood Tendrils | Lashes that hit everything on a line, make foes bleed and heal you a little |
-| Blood Rite | A blood rune on the ground; it erupts, bleeds and heals you |
-| Reaper Harvest | Ghost scythe sweeps an arc; executes weak foes |
-| Spectral Swords | Swords hover around the mage, then fly at enemies |
-| Dawnbreak | Wave of holy light: stuns, lights the whole screen |
-| Shadow Grasp | Claws rise from the floor, hold and crush |
-| Twilight Lances (Light + Dark Spears) | Alternating light and dark spears |
-| Crimson Harvest (Harvest + Blood Rite) | Blood scythe plus a rite |
-| Blade Vortex (Swords + Gravity) | Swords spiral into a gravity well |
-
-Total: 33 base spells and 11 combinations.
-
-**Technical notes**
-- The atlas is now 512x512 (1 MB) to fit the circle layers, light mask, swords and extra icons.
-- `make render` / `make test` still work. `game_test_only` now takes a 64-bit spell mask (44 spells).
-- The 30-minute bot run with every spell stays under 2,600 rects/frame (cap 6,000). I could not run it on real PSP hardware, so check frame rate on a device. If it dips, `deco_left` in `draw_world` (the glow budget) is the first thing to lower.

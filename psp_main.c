@@ -78,15 +78,6 @@ void gfx_sprite(int x, int y, int w, int h, int u, int v, int uw, int vh, unsign
     vt[1].color = color; vt[1].x = (int16_t)(x + w); vt[1].y = (int16_t)(y + h); vt[1].z = 0; vt[1].pad = 0;
     batch_n++;
 }
-void gfx_blend(int mode) {
-    flush();
-    if (mode) sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_FIX, 0, 0xFFFFFFFF);          /* src*alpha + dst: additive glow */
-    else sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
-}
-void gfx_smooth(int on) {
-    flush();
-    if (use_tex) sceGuTexFilter(on ? GU_LINEAR : GU_NEAREST, on ? GU_LINEAR : GU_NEAREST);
-}
 /* flat rectangle = a sprite sampled from the solid-white cell of the atlas (texture off in safe mode) */
 void gfx_rect(int x, int y, int w, int h, unsigned color) { gfx_sprite(x, y, w, h, 8, 8, 1, 1, color, 0); }
 
@@ -180,7 +171,6 @@ int main(int argc, char **argv) {
             sceGuTexWrap(GU_CLAMP, GU_CLAMP);
         }
         batch = 0; batch_n = 0; frame_rects = 0;
-        sceGuBlendFunc(GU_ADD, GU_SRC_ALPHA, GU_ONE_MINUS_SRC_ALPHA, 0, 0);
         game_draw();
         flush();
         if (game_trace_frames > 0) dbg_log("p:gu finish");

@@ -29,9 +29,6 @@ extern int game_trace_frames;              /* >0 while step markers should be lo
 void gfx_rect(int x, int y, int w, int h, unsigned color);
 /* textured quad from the atlas: (u,v,uw,vh) in texels, tinted by color, flip!=0 mirrors horizontally */
 void gfx_sprite(int x, int y, int w, int h, int u, int v, int uw, int vh, unsigned color, int flip);
-/* blend: 0 = normal alpha, 1 = additive (glow). smooth: 1 = bilinear filtering for the sprites that follow. */
-void gfx_blend(int mode);
-void gfx_smooth(int on);
 void dbg_log(const char *msg);            /* append one line to log.txt (PSP) */
 
 #ifdef GAME_TEST

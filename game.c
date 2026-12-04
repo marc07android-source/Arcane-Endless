@@ -23,11 +23,11 @@
 #define MAX_P   120
 #define MAX_G   140
 #define MAX_B   40
-#define MAX_FX  120
-#define NBASE   33
-#define NSP     44
+#define MAX_FX  72
+#define NBASE   38
+#define NSP     46
 #define NMOD    22
-#define NCOMBO  11
+#define NCOMBO  8
 #define NPA     8
 #define NREL    8
 #define NCHAR   6
@@ -122,11 +122,11 @@ static void fmttime(float t, char *b, int n) {
 enum { SP_MISSILE, SP_FIREBALL, SP_NOVA, SP_LIGHTNING, SP_ORBS, SP_METEOR, SP_AURA,
        SP_WIND, SP_ICELANCE, SP_POISON, SP_VOID, SP_BEAM, SP_SPIKES, SP_TRAIL, SP_PRISM, SP_SPIRITS,
        SP_BOOMERANG, SP_CYCLONE, SP_QUAKE, SP_FAMILIAR, SP_SCYTHES, SP_CHAIN, SP_CHRONO, SP_SIPHON,
-       /* light, dark, blood and steel */
-       SP_GRAVITY, SP_LSPEARS, SP_DSPEARS, SP_TENDRILS, SP_BLOODRITE, SP_HARVEST, SP_SWORDS, SP_DAWN, SP_GRASP,
+       /* light, darkness, blood, gravity and sword magic */
+       SP_LSPEARS, SP_RAYS, SP_SOLAR, SP_UMBRAL, SP_ECLIPSE, SP_TENDRILS, SP_BLOODRITE, SP_HEMO,
+       SP_REAPER, SP_GRAVITY, SP_SWORDS, SP_SWORDRAIN, SP_FLYSWORD, SP_SANGUINE,
        /* combination spells: two parents fuse into one stronger, cheaper spell */
-       SP_FIRESTORM, SP_GLACIER, SP_THUNDER, SP_PLAGUE, SP_ASTRAL, SP_CATACLYSM, SP_HORIZON, SP_SUNBURST,
-       SP_TWILIGHT, SP_CRIMSON, SP_BLADEVORTEX };
+       SP_FIRESTORM, SP_GLACIER, SP_THUNDER, SP_PLAGUE, SP_ASTRAL, SP_CATACLYSM, SP_HORIZON, SP_SUNBURST };
 typedef struct { const char *name, *desc; float dmg, cd; int cap; unsigned col; } SpellDef;
 static const SpellDef SP[NSP] = {
     {"MAGIC MISSILE", "HOMING ARCANE BOLTS",    8.0f, 0.60f, 5, RGB(120,200,255)},
@@ -153,15 +153,20 @@ static const SpellDef SP[NSP] = {
     {"CHAIN LIGHTNING","JUMPS BETWEEN FOES",   11.0f, 1.40f, 4, RGB(150,240,255)},
     {"CHRONO FIELD",  "SLOWING TIME ZONE",      3.0f, 4.50f, 2, RGB(120,220,200)},
     {"SOUL SIPHON",   "DRAINS LIFE FROM FOES",  8.0f, 1.20f, 4, RGB(255, 90,110)},
-    {"GRAVITY WELL",  "CRUSHES FOES TOGETHER", 10.0f, 3.60f, 2, RGB(130,100,255)},
-    {"LIGHT SPEARS",  "SPEARS FALL FROM ABOVE",12.0f, 1.50f, 8, RGB(255,238,170)},
-    {"DARK SPEARS",   "PIERCING SHADOW LANCES",10.0f, 1.25f, 9, RGB(150, 70,230)},
-    {"BLOOD TENDRILS","BLEEDING LASHES",        8.0f, 1.00f, 6, RGB(225, 30, 60)},
-    {"BLOOD RITE",    "RUNE OF BLOODSHED",     15.0f, 2.60f, 3, RGB(205, 25, 50)},
-    {"REAPER HARVEST","SWEEPING GHOST SCYTHE", 18.0f, 2.20f, 4, RGB(190,215,255)},
-    {"SPECTRAL SWORDS","SWORDS HOVER THEN STRIKE",8.0f,1.80f, 9, RGB(170,205,255)},
-    {"DAWNBREAK",     "FLASH OF HOLY LIGHT",   20.0f, 7.00f, 1, RGB(255,244,200)},
-    {"SHADOW GRASP",  "CLAWS HOLD AND CRUSH",  12.0f, 2.10f, 5, RGB(135, 55,200)},
+    {"RADIANT SPEARS","SPEARS OF LIGHT FALL",  14.0f, 1.20f, 6, RGB(255,240,170)},
+    {"DIVINE RAYS",   "ROTATING BEAMS OF LIGHT",6.0f, 0.00f, 8, RGB(255,235,160)},
+    {"SOLAR ORB",     "A DRIFTING SUN BURNS",   9.0f, 5.00f, 2, RGB(255,190, 80)},
+    {"UMBRAL LANCES", "DARK LANCES CURSE FOES",11.0f, 0.90f, 6, RGB(170, 90,250)},
+    {"ECLIPSE",       "A BLACK SUN DEVOURS",   28.0f, 3.50f, 2, RGB(150, 70,220)},
+    {"NIGHTMARE TENDRILS","DARK TENDRILS LASH",10.0f, 1.20f, 6, RGB(160, 80,220)},
+    {"BLOOD RITE",    "PAY LIFE FOR A NOVA",   26.0f, 3.00f, 2, RGB(215, 26, 46)},
+    {"HEMORRHAGE",    "CRIMSON POOLS DRAIN",    4.0f, 3.20f, 3, RGB(205, 28, 48)},
+    {"REAPER SWEEP",  "SPECTRAL SCYTHES SWEEP",16.0f, 2.40f, 4, RGB(205,210,235)},
+    {"GRAVITY CRUSH", "COLLAPSING RING CRUSHES",20.0f, 4.00f, 2, RGB(160,100,240)},
+    {"SPECTRAL SWORDS","SWORDS THRUST AROUND YOU",10.0f,0.00f, 6, RGB(190,215,255)},
+    {"SWORD RAIN",    "PHANTOM BLADES FALL",   13.0f, 1.40f, 6, RGB(180,205,255)},
+    {"FLYING SWORDS", "SWORDS FLY OUT AND BACK",11.0f, 1.50f, 3, RGB(210,225,255)},
+    {"SANGUINE LANCE","BLOOD SPEAR HEALS YOU", 13.0f, 1.40f, 3, RGB(228, 44, 74)},
     {"FIRESTORM",     "FLAMING BLADE FAN",     12.0f, 1.10f, 6, RGB(255,120, 50)},
     {"GLACIER BURST", "RING OF ICE LANCES",    14.0f, 1.80f,10, RGB(170,225,255)},
     {"THUNDERBOLT",   "HOMING STORM ORBS",     12.0f, 0.90f, 6, RGB(255,255,150)},
@@ -169,10 +174,7 @@ static const SpellDef SP[NSP] = {
     {"ASTRAL COURT",  "TWIN RINGS OF STARS",   10.0f, 0.00f, 6, RGB(190,150,255)},
     {"CATACLYSM",     "METEORS AND SPIKE RING",40.0f, 3.00f, 4, RGB(255,100, 40)},
     {"EVENT HORIZON", "BEAM OF BLACK HOLES",   18.0f, 3.20f, 3, RGB(160, 90,240)},
-    {"SUNBURST",      "RADIANT NOVA AND RAYS", 14.0f, 1.60f,12, RGB(255,230,120)},
-    {"TWILIGHT LANCES","LIGHT AND DARK SPEARS", 12.0f, 1.10f,10, RGB(205,160,255)},
-    {"CRIMSON HARVEST","BLOOD SCYTHE AND RITE", 24.0f, 3.00f, 3, RGB(255, 60, 80)},
-    {"BLADE VORTEX",  "SWORDS SPIRAL INTO A WELL",16.0f,3.40f, 2, RGB(150,160,255)}
+    {"SUNBURST",      "RADIANT NOVA AND RAYS", 14.0f, 1.60f,12, RGB(255,230,120)}
 };
 
 /* ---- the upgrade web: 22 modifiers, 8 themed branches; every spell has 3 branches x 3 tiers, plus hybrids ---- */
@@ -203,36 +205,70 @@ static const unsigned char TPL[NTPL][3] = {
 };
 /* branches A, B, C of every spell */
 static const unsigned char BR[NSP][3] = {
-    {T_HUNTER,T_STORM,T_LEGION}, {T_HELL,T_TITAN,T_LEGION}, {T_FROST,T_TITAN,T_STORM}, {T_STORM,T_HUNTER,T_SWIFT},
-    {T_LEGION,T_BLOOD,T_STORM}, {T_HELL,T_TITAN,T_FROST}, {T_BLOOD,T_FROST,T_HELL}, {T_HUNTER,T_SWIFT,T_TITAN},
-    {T_FROST,T_HUNTER,T_STORM}, {T_BLOOD,T_HELL,T_TITAN}, {T_TITAN,T_BLOOD,T_FROST}, {T_HUNTER,T_HELL,T_STORM},
-    {T_TITAN,T_FROST,T_LEGION}, {T_HELL,T_SWIFT,T_BLOOD}, {T_LEGION,T_HUNTER,T_STORM}, {T_BLOOD,T_LEGION,T_FROST},
-    {T_HUNTER,T_LEGION,T_TITAN}, {T_TITAN,T_STORM,T_FROST}, {T_TITAN,T_FROST,T_SWIFT}, {T_LEGION,T_BLOOD,T_HELL},
-    {T_BLOOD,T_TITAN,T_SWIFT}, {T_STORM,T_SWIFT,T_BLOOD}, {T_FROST,T_SWIFT,T_BLOOD}, {T_BLOOD,T_HUNTER,T_TITAN},
-    {T_TITAN,T_HUNTER,T_FROST}, {T_HUNTER,T_STORM,T_HELL}, {T_BLOOD,T_HUNTER,T_LEGION}, {T_BLOOD,T_SWIFT,T_LEGION},
-    {T_BLOOD,T_HELL,T_TITAN}, {T_BLOOD,T_HUNTER,T_SWIFT}, {T_LEGION,T_HUNTER,T_SWIFT}, {T_HELL,T_FROST,T_TITAN},
-    {T_FROST,T_BLOOD,T_TITAN}, {T_HELL,T_LEGION,T_TITAN}, {T_FROST,T_LEGION,T_HUNTER}, {T_STORM,T_HUNTER,T_LEGION},
-    {T_BLOOD,T_HELL,T_TITAN}, {T_LEGION,T_BLOOD,T_STORM}, {T_HELL,T_TITAN,T_FROST}, {T_TITAN,T_HUNTER,T_STORM},
-    {T_BLOOD,T_HELL,T_LEGION}, {T_STORM,T_BLOOD,T_LEGION}, {T_BLOOD,T_TITAN,T_HELL}, {T_LEGION,T_TITAN,T_SWIFT}
+    {T_HUNTER,T_STORM,T_LEGION},
+    {T_HELL,T_TITAN,T_LEGION},
+    {T_FROST,T_TITAN,T_STORM},
+    {T_STORM,T_HUNTER,T_SWIFT},
+    {T_LEGION,T_BLOOD,T_STORM},
+    {T_HELL,T_TITAN,T_FROST},
+    {T_BLOOD,T_FROST,T_HELL},
+    {T_HUNTER,T_SWIFT,T_TITAN},
+    {T_FROST,T_HUNTER,T_STORM},
+    {T_BLOOD,T_HELL,T_TITAN},
+    {T_TITAN,T_BLOOD,T_FROST},
+    {T_HUNTER,T_HELL,T_STORM},
+    {T_TITAN,T_FROST,T_LEGION},
+    {T_HELL,T_SWIFT,T_BLOOD},
+    {T_LEGION,T_HUNTER,T_STORM},
+    {T_BLOOD,T_LEGION,T_FROST},
+    {T_HUNTER,T_LEGION,T_TITAN},
+    {T_TITAN,T_STORM,T_FROST},
+    {T_TITAN,T_FROST,T_SWIFT},
+    {T_LEGION,T_BLOOD,T_HELL},
+    {T_BLOOD,T_TITAN,T_SWIFT},
+    {T_STORM,T_SWIFT,T_BLOOD},
+    {T_FROST,T_SWIFT,T_BLOOD},
+    {T_BLOOD,T_HUNTER,T_TITAN},
+    {T_HUNTER,T_LEGION,T_TITAN},
+    {T_STORM,T_HELL,T_HUNTER},
+    {T_HELL,T_TITAN,T_BLOOD},
+    {T_BLOOD,T_HUNTER,T_LEGION},
+    {T_BLOOD,T_FROST,T_STORM},
+    {T_BLOOD,T_TITAN,T_SWIFT},
+    {T_BLOOD,T_TITAN,T_HELL},
+    {T_BLOOD,T_HELL,T_FROST},
+    {T_BLOOD,T_TITAN,T_SWIFT},
+    {T_TITAN,T_FROST,T_BLOOD},
+    {T_LEGION,T_HUNTER,T_TITAN},
+    {T_HUNTER,T_LEGION,T_STORM},
+    {T_HUNTER,T_STORM,T_TITAN},
+    {T_BLOOD,T_HUNTER,T_TITAN},
+    {T_HELL,T_LEGION,T_TITAN},
+    {T_FROST,T_LEGION,T_HUNTER},
+    {T_STORM,T_HUNTER,T_LEGION},
+    {T_BLOOD,T_HELL,T_TITAN},
+    {T_LEGION,T_BLOOD,T_STORM},
+    {T_HELL,T_TITAN,T_FROST},
+    {T_TITAN,T_HUNTER,T_STORM},
+    {T_BLOOD,T_HELL,T_LEGION}
 };
 /* node ids per spell: 0-8 = branch*3+tier, 9-11 = hybrid of branches (A,B) (A,C) (B,C) */
 static const unsigned char HYB[3][2] = {{0, 1}, {0, 2}, {1, 2}};
 /* effects a spell always has, whatever you pick */
 static const unsigned INTR[NSP] = {
-    0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-    0, 0, B(M_KNOCK), 0, 0, 0, B(M_FREEZE), B(M_VAMP),
-    B(M_GRAV), B(M_PIERCE), B(M_CURSE), B(M_VAMP), B(M_VAMP), B(M_EXECUTE), B(M_PIERCE), B(M_SHOCK), 0,
+    0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,                                   /* 0-15 */
+    0, 0, B(M_KNOCK), 0, 0, 0, B(M_FREEZE), B(M_VAMP),                 /* boomerang .. siphon */
+    0, 0, B(M_BURN), B(M_CURSE), B(M_CURSE) | B(M_KNOCK), B(M_CURSE), B(M_VAMP) | B(M_CURSE), B(M_VAMP) | B(M_BURN),
+    B(M_EXECUTE), 0, 0, 0, 0, B(M_VAMP),                               /* light, dark, blood, gravity, swords */
     B(M_EXPLODE) | B(M_BURN), B(M_FREEZE) | B(M_PIERCE), B(M_CHAIN) | B(M_SHOCK) | B(M_SEEK), B(M_BURN),
-    0, B(M_KNOCK) | B(M_EXPLODE), B(M_GRAV), B(M_VAMP),
-    B(M_CURSE) | B(M_PIERCE), B(M_VAMP) | B(M_EXECUTE), B(M_GRAV) | B(M_PIERCE)
+    0, B(M_KNOCK) | B(M_EXPLODE), B(M_GRAV), B(M_VAMP)                 /* combinations */
 };
 /* combinations: both parents at level 6+ -> one stronger spell that inherits the parents' upgrades */
 typedef struct { unsigned char a, b, r; } Combo;
 static const Combo CMB[NCOMBO] = {
     {SP_FIREBALL, SP_WIND, SP_FIRESTORM}, {SP_NOVA, SP_ICELANCE, SP_GLACIER}, {SP_MISSILE, SP_LIGHTNING, SP_THUNDER},
     {SP_POISON, SP_TRAIL, SP_PLAGUE}, {SP_ORBS, SP_SPIRITS, SP_ASTRAL}, {SP_METEOR, SP_SPIKES, SP_CATACLYSM},
-    {SP_VOID, SP_BEAM, SP_HORIZON}, {SP_AURA, SP_PRISM, SP_SUNBURST},
-    {SP_LSPEARS, SP_DSPEARS, SP_TWILIGHT}, {SP_HARVEST, SP_BLOODRITE, SP_CRIMSON}, {SP_SWORDS, SP_GRAVITY, SP_BLADEVORTEX}
+    {SP_VOID, SP_BEAM, SP_HORIZON}, {SP_AURA, SP_PRISM, SP_SUNBURST}
 };
 static const char *PN[NPA] = {"POWER","HASTE","SWIFTNESS","REACH","VITALITY","MAGNET","WARD","REGEN"};
 static const char *PD[NPA] = {"+12% DAMAGE","-7% COOLDOWN","+4% MOVE SPEED","+8% AREA",
@@ -271,20 +307,14 @@ static const StageDef STG[NSTAGE] = {
 
 typedef struct { float hp, spd, dmg, r, mins; int w; unsigned col; } ET;
 static const ET ETY[NET] = {
-    {  6, 70,  5,  4.0f,  0, 10, RGB(160, 90,210)},  /* bat      */
-    { 14, 34,  8,  5.5f,  0, 10, RGB( 90,170, 80)},  /* zombie   */
-    { 10, 50,  7,  5.0f,  1,  8, RGB(225,225,205)},  /* skeleton */
-    {  8, 95,  6,  3.5f,  3,  6, RGB(110,255,230)},  /* wisp     */
-    { 90, 28, 20,  9.0f,  5,  3, RGB(170, 70, 50)},  /* brute    */
-    { 20, 30,  6,  5.5f,  6,  3, RGB(235,205, 60)},  /* spitter  */
-    { 40, 62, 14,  6.5f,  9,  4, RGB(110,110,215)},  /* wraith   */
-    {400, 22, 35, 12.0f, 14,  1, RGB(130,130,140)}   /* golem    */
-};
-/* how monsters are drawn: 16x16 art at 1:1 (tiny), eyes and cores glow in the dark. x1/x2/y = eye pixels, cx/cy = core pixel */
-typedef struct { signed char x1, x2, y, cx, cy; unsigned eye; } EDraw;
-static const EDraw EDR[NET] = {
-    { 7, 9, 7,-1,-1, RGB(255, 50, 50)}, { 7, 9, 4,-1,-1, RGB(235,225, 70)}, { 7, 9, 5,-1,-1, RGB(255, 90, 40)}, {-1,-1,-1,-1,-1, RGB(0,0,0)},
-    { 7, 9, 4,-1,-1, RGB(255,110, 40)}, { 6,10, 6, 5, 8, RGB(170,255, 70)}, { 7, 9, 5,-1,-1, RGB(215,160,255)}, { 7, 9, 3, 8, 8, RGB(255, 50, 50)}
+    {  6, 70,  5,  5.0f,  0, 10, RGB(160, 90,210)},  /* bat      */
+    { 14, 34,  8,  7.0f,  0, 10, RGB( 90,170, 80)},  /* zombie   */
+    { 10, 50,  7,  6.0f,  1,  8, RGB(225,225,205)},  /* skeleton */
+    {  8, 95,  6,  4.0f,  3,  6, RGB(110,255,230)},  /* wisp     */
+    { 90, 28, 20, 11.0f,  5,  3, RGB(170, 70, 50)},  /* brute    */
+    { 20, 30,  6,  7.0f,  6,  3, RGB(235,205, 60)},  /* spitter  */
+    { 40, 62, 14,  8.0f,  9,  4, RGB(110,110,215)},  /* wraith   */
+    {400, 22, 35, 15.0f, 14,  1, RGB(130,130,140)}   /* golem    */
 };
 static const char *BOSSN[5] = {"LICH KING","BONE COLOSSUS","INFERNO DRAKE","FROST QUEEN","VOID EATER"};
 static const unsigned BOSSC[5] = {RGB( 70,200,100), RGB(190,180,160), RGB(220, 70, 30), RGB(110,160,210), RGB(160, 30,110)};
@@ -328,17 +358,17 @@ static int stage_unlocked(int i) { return sv.best >= STG[i].min * 60.0f; }
 enum { S_SETUP, S_PLAY, S_LEVELUP, S_PAUSE, S_DEAD };
 
 typedef struct {
-    float x, y, hp, maxhp, spd, dmg, r, slow, stun, burn, burnd, curse, oc[4], flash, t1, t2, t3, gem;
+    float x, y, hp, maxhp, spd, dmg, r, slow, stun, burn, burnd, curse, oc[5], flash, t1, t2, t3, gem;
     int type, novaid;
     unsigned char alive, boss, elite, pad;
     unsigned col;
 } Enemy;
-typedef struct { float x, y, vx, vy, dmg, r, aoe, life, hover, ang; int type, tgt, pierce, spell, tier, hn, gen, idx, cnt; unsigned mods; int hist[4]; unsigned char alive, homing; } Proj;
+typedef struct { float x, y, vx, vy, dmg, r, aoe, life; int type, tgt, pierce, spell, tier, hn, gen; unsigned mods; int hist[4]; unsigned char alive, homing; } Proj;
 typedef struct { float x, y, vx, vy, dmg, life; unsigned char alive; } Bullet;
 typedef struct { float x, y, v; unsigned char alive, mag; } Gem;
 enum { FX_EXPL, FX_NOVA, FX_METEOR, FX_BOLT, FX_REVIVE, FX_CLOUD, FX_HOLE, FX_SPIKE, FX_SPIKEOUT, FX_BEAM,
-       FX_GRAV, FX_LSPEAR, FX_TENDRIL, FX_RITE, FX_RITEOUT, FX_SLASH, FX_GRASP, FX_GRASPOUT };
-typedef struct { float x, y, x2, y2, vx, vy, t, dur, r, dmg, tick; int type, id, spell, tier, var; unsigned char alive; unsigned col; } Fx;
+       FX_FALL, FX_FALLOUT, FX_SOLAR, FX_REAP, FX_PULL };
+typedef struct { float x, y, x2, y2, vx, vy, t, dur, r, dmg, tick; int type, id, spell, tier, n; unsigned char alive; unsigned col; } Fx;
 
 static Enemy  E[MAX_E];
 static Proj   PJ[MAX_P];
@@ -350,7 +380,7 @@ static struct {
     float x, y, hp, maxhp, xp, xpneed, inv, t, orbang, fx_, fy_, regen, flash;
     int lvl, kills, revives;
     int sp[NSP], pa[NPA];
-    float cdt[NSP], echo[NSP], auracd, trailcd, famcd;
+    float cdt[NSP], echo[NSP], auracd, trailcd, famcd, raycd;
     unsigned short nodes[NSP];        /* upgrade-web nodes bought per spell (12 bits) */
     unsigned bmods[NSP];              /* upgrades inherited from combined parent spells */
 } P;
@@ -375,8 +405,6 @@ static int bud_chain, bud_expl, bud_grav, bud_linger;
 static float death_time; static int death_newbest, death_unlock;
 static int new_relic = -1;
 static float camx, camy;
-static float light_boost, flash_t, circ_pulse;     /* lamp flare (Dawnbreak), white flash, magic-circle pulse */
-static unsigned circ_col = 0;
 
 static void say(const char *s) { snprintf(banner, sizeof banner, "%s", s); banner_t = 3.0f; }
 
@@ -393,7 +421,7 @@ static float need_xp(int lvl) { return 6.0f + 5.0f * lvl + 0.15f * lvl * lvl; }
 static int tier_for(int L) { return L >= 40 ? 4 : L >= 25 ? 3 : L >= 12 ? 2 : L >= 5 ? 1 : 0; }
 static int passive_spell(int s) {
     return s == SP_ORBS || s == SP_AURA || s == SP_SPIRITS || s == SP_TRAIL || s == SP_FAMILIAR ||
-           s == SP_SCYTHES || s == SP_PLAGUE || s == SP_ASTRAL;
+           s == SP_SCYTHES || s == SP_PLAGUE || s == SP_ASTRAL || s == SP_SWORDS || s == SP_RAYS;
 }
 static int raw_count(int s, int L) {
     switch (s) {
@@ -420,6 +448,20 @@ static int raw_count(int s, int L) {
     case SP_CHAIN:     return 1 + (L - 1) / 3;
     case SP_CHRONO:    return 1 + (L - 1) / 6;
     case SP_SIPHON:    return 1 + (L - 1) / 3;
+    case SP_LSPEARS:   return 2 + (L - 1) / 2;
+    case SP_RAYS:      return 2 + (L - 1) / 3;
+    case SP_SOLAR:     return 1 + (L - 1) / 5;
+    case SP_UMBRAL:    return 2 + (L - 1) / 2;
+    case SP_ECLIPSE:   return 1 + (L - 1) / 5;
+    case SP_TENDRILS:  return 2 + (L - 1) / 2;
+    case SP_BLOODRITE: return 1 + (L - 1) / 5;
+    case SP_HEMO:      return 1 + (L - 1) / 3;
+    case SP_REAPER:    return 1 + (L - 1) / 3;
+    case SP_GRAVITY:   return 1 + (L - 1) / 5;
+    case SP_SWORDS:    return 2 + (L - 1) / 2;
+    case SP_SWORDRAIN: return 2 + (L - 1) / 2;
+    case SP_FLYSWORD:  return 1 + (L - 1) / 3;
+    case SP_SANGUINE:  return 1 + (L - 1) / 3;
     case SP_FIRESTORM: return 3 + (L - 1) / 2;
     case SP_GLACIER:   return 6 + (L - 1);
     case SP_THUNDER:   return 1 + (L - 1) / 2;
@@ -428,18 +470,6 @@ static int raw_count(int s, int L) {
     case SP_CATACLYSM: return 1 + (L - 1) / 3;
     case SP_HORIZON:   return 1 + (L - 1) / 4;
     case SP_SUNBURST:  return 6 + (L - 1);
-    case SP_GRAVITY:   return 1 + (L - 1) / 4;
-    case SP_LSPEARS:   return 2 + (L - 1) / 2;
-    case SP_DSPEARS:   return 3 + (L - 1) / 2;
-    case SP_TENDRILS:  return 2 + (L - 1) / 3;
-    case SP_BLOODRITE: return 1 + (L - 1) / 4;
-    case SP_HARVEST:   return 1 + (L - 1) / 4;
-    case SP_SWORDS:    return 3 + (L - 1) / 2;
-    case SP_DAWN:      return 1 + (L - 1) / 8;
-    case SP_GRASP:     return 2 + (L - 1) / 3;
-    case SP_TWILIGHT:  return 4 + (L - 1) / 2;
-    case SP_CRIMSON:   return 1 + (L - 1) / 4;
-    case SP_BLADEVORTEX: return 1 + (L - 1) / 4;
     default:           return 1 + (L - 1) / 4;   /* aura */
     }
 }
@@ -552,9 +582,6 @@ static void recompute(void) {
         if (hybrid_count(s)) Cs[s].dmg *= powf(1.25f, (float)hybrid_count(s));
     }
     P.revives = (int)((rl[6] + 1.0f) / 2.0f);
-    { int best = -1, bl = 0;                                 /* the magic circle takes the colour of the mage's strongest spell */
-      for (s = 0; s < NSP; s++) if (P.sp[s] > bl) { bl = P.sp[s]; best = s; }
-      circ_col = best >= 0 ? mixcol(Cs[best].col, RGB(170, 110, 255), 0.3f) : RGB(170, 110, 255); }
 }
 
 
@@ -782,7 +809,7 @@ static void spawn_one(float m) {
             float add = ETY[type].hp * hpm(m);
             e->hp += add; e->maxhp += add; e->gem += 0.6f * (1.0f + 0.22f * m);
             e->dmg *= 1.01f; e->elite = 1;
-            if (e->r < 14.0f) e->r += 0.12f;
+            if (e->r < 20.0f) e->r += 0.15f;
             return;
         }
     }
@@ -854,7 +881,7 @@ static void update_enemies(float dt) {
         } else boss_alive = i;
         d = sqrtf(d2) + 0.001f; ux = dx / d; uy = dy / d;
         if (e->slow > 0) e->slow -= step;
-        { int q; for (q = 0; q < 4; q++) if (e->oc[q] > 0) e->oc[q] -= step; }
+        { int q; for (q = 0; q < 5; q++) if (e->oc[q] > 0) e->oc[q] -= step; }
         if (e->curse > 0) e->curse -= step;
         if (e->burn > 0) { e->burn -= step; e->hp -= e->burnd * step; e->flash = 0.0f; if (e->hp <= 0) { kill_enemy(e); continue; } }
         if (e->flash > 0) e->flash -= step;
@@ -942,31 +969,11 @@ static void chain_cast(int i, float dm, int s) {
     }
 }
 
-/* blood lash: hits everything on a line from the mage, makes it bleed, heals the mage a little */
-static void tendril_hit(float ux, float uy, float len, float dm, int s, float *healed) {
-    int j, k;
-    for (j = 0; j < MAX_E; j++) {
-        Enemy *e = &E[j]; float rx, ry, t, perp;
-        if (!e->alive) continue;
-        rx = e->x - P.x; ry = e->y - P.y; t = rx * ux + ry * uy;
-        if (t < -e->r || t > len) continue;
-        perp = rx * uy - ry * ux; if (perp < 0) perp = -perp;
-        if (perp < 6.0f + e->r) {
-            deal(e, dm, s, 0);
-            if (e->alive) { if (e->burn < 2.5f) e->burn = 2.5f; e->burnd = fmaxf2(e->burnd, dm * 0.25f); }
-            *healed += dm * 0.04f;
-        }
-    }
-    k = add_fx(FX_TENDRIL, P.x, P.y, 0.34f, 2.6f, 0, Cs[s].col);
-    if (k >= 0) { FX[k].x2 = P.x + ux * len; FX[k].y2 = P.y + uy * len; fx_spell(k, s); FX[k].var = ri(64); }
-}
-
 static void cast(int s) {
     const SpellCalc *c = &Cs[s];
     int i, k, n = c->n, extra = c->raw > SP[s].cap ? c->raw - SP[s].cap : 0, pb = (int)c->pierceB;
     float dm = c->dmg * cast_scale, ar = S.area * c->areaM * c->size;
     float vx, vy, ux, uy, x, y, d, r; Enemy *t;
-    circ_pulse = 1.0f;
     switch (s) {
     case SP_MISSILE: case SP_THUNDER:
         for (i = 0; i < n; i++) {
@@ -1100,80 +1107,72 @@ static void cast(int s) {
             add_proj(2, s, P.x, P.y, cosf(a) * 220.0f, sinf(a) * 220.0f, dm * 0.5f, 3.0f * c->size, 0, 0.9f, 2 + extra + pb);
         }
     } break;
-    case SP_GRAVITY: case SP_BLADEVORTEX:
-        for (i = 0; i < n; i++) {
-            d = dm; spot(210.0f, &x, &y);
-            r = capr((s == SP_GRAVITY ? 60.0f : 70.0f) * ar, 105.0f, &d);
-            k = add_fx(FX_GRAV, x, y, s == SP_GRAVITY ? 1.7f : 2.2f, r, d, c->col);
-            fx_spell(k, s); if (k >= 0) FX[k].tick = 0.3f;
-        }
-        break;
-    case SP_LSPEARS: case SP_TWILIGHT:
-        for (i = 0; i < n; i++) {
-            d = dm;
-            t = (i == 0) ? nearest(P.x, P.y, 260.0f * S.area) : rand_target(P.x, P.y, 260.0f * S.area);
-            if (t) { x = t->x + rr(-6, 6); y = t->y + rr(-6, 6); } else { x = P.x + rr(-120, 120); y = P.y + rr(-80, 80); }
-            r = capr(15.0f * ar, 30.0f, &d);
-            k = add_fx(FX_LSPEAR, x, y, 0.30f + 0.025f * (float)(i & 3), r, d, c->col);
-            fx_spell(k, s); if (k >= 0) FX[k].var = (s == SP_TWILIGHT && (i & 1)) ? 1 : 0;
-        }
-        break;
-    case SP_DSPEARS:
-        aim_dir(0, &ux, &uy);
-        for (i = 0; i < n; i++) {
-            float a = ((float)i - (float)(n - 1) * 0.5f) * 0.16f, cs = cosf(a), sn = sinf(a);
-            add_proj(6, s, P.x, P.y, (ux * cs - uy * sn) * 300.0f, (ux * sn + uy * cs) * 300.0f, dm, 4.0f * c->size, 0, 1.25f, 4 + extra + pb);
-        }
-        break;
-    case SP_TENDRILS: {
-        float healed = 0;
-        for (i = 0; i < n; i++) {
-            float len;
-            t = (i == 0) ? nearest(P.x, P.y, 175.0f * S.area * c->areaM) : rand_target(P.x, P.y, 175.0f * S.area * c->areaM);
-            if (!t) break;
-            ux = t->x - P.x; uy = t->y - P.y; len = sqrtf(ux * ux + uy * uy) + 0.01f; ux /= len; uy /= len; len += 45.0f;
-            tendril_hit(ux, uy, len, dm, s, &healed);
-        }
-        P.hp = fminf2(P.maxhp, P.hp + fminf2(healed, P.maxhp * 0.02f));
-    } break;
-    case SP_BLOODRITE:
+    case SP_LSPEARS: case SP_SWORDRAIN:
         for (i = 0; i < n; i++) {
             d = dm; spot(230.0f, &x, &y);
-            r = capr(36.0f * ar, 64.0f, &d);
-            k = add_fx(FX_RITE, x, y, 1.0f, r, d, c->col);
+            r = capr(17.0f * ar, 34.0f, &d);
+            k = add_fx(FX_FALL, x, y, 0.4f, r, d, c->col);
             fx_spell(k, s);
         }
         break;
-    case SP_HARVEST: case SP_CRIMSON: {
-        float a0;
-        aim_dir(0, &ux, &uy); a0 = atan2f(uy, ux);
+    case SP_SOLAR:
         for (i = 0; i < n; i++) {
-            float a = a0 + 6.2832f * (float)i / (float)n;
-            d = dm; r = capr((s == SP_CRIMSON ? 78.0f : 68.0f) * ar, 115.0f, &d);
-            k = add_fx(FX_SLASH, P.x, P.y, 0.42f, r, d, c->col);
-            if (k >= 0) { FX[k].x2 = cosf(a); FX[k].y2 = sinf(a); FX[k].tick = 0.14f; fx_spell(k, s); }
-        }
-        if (s == SP_CRIMSON) {
-            d = dm * 0.6f; spot(220.0f, &x, &y); r = capr(38.0f * ar, 64.0f, &d);
-            k = add_fx(FX_RITE, x, y, 1.0f, r, d, c->col); fx_spell(k, s);
-        }
-    } break;
-    case SP_SWORDS:
-        for (i = 0; i < n; i++) {
-            Proj *p = add_proj(5, s, P.x, P.y, 0, 0, dm, 5.0f * c->size, 0, 1.5f + 0.1f * (float)i, 3 + extra / 2 + pb);
-            if (p) { p->hover = 0.4f + 0.09f * (float)i; p->life += p->hover; p->idx = i; p->cnt = n; p->ang = P.orbang * 0.5f + 6.2832f * (float)i / (float)n; }
+            d = dm; aim_dir(i, &ux, &uy); r = capr(30.0f * ar, 44.0f, &d);
+            k = add_fx(FX_SOLAR, P.x, P.y, 4.5f, r, d, c->col);
+            fx_spell(k, s); if (k >= 0) { FX[k].vx = ux * 45.0f; FX[k].vy = uy * 45.0f; FX[k].tick = 0.2f; }
         }
         break;
-    case SP_DAWN:
-        d = dm; r = capr(165.0f * ar, 250.0f, &d);
-        k = add_fx(FX_NOVA, P.x, P.y, 0.6f, r, d, c->col); fx_spell(k, s);
-        light_boost = 1.0f; flash_t = 0.35f; shake = fmaxf2(shake, 4.0f);
+    case SP_UMBRAL: case SP_SANGUINE:
+        for (i = 0; i < n; i++) {
+            float a, cs, sn;
+            aim_dir(i, &ux, &uy);
+            a = (s == SP_UMBRAL) ? rr(-0.12f, 0.12f) : 0.0f; cs = cosf(a); sn = sinf(a);
+            add_proj(2, s, P.x, P.y, (ux * cs - uy * sn) * 300.0f, (ux * sn + uy * cs) * 300.0f, dm, 5.0f * c->size, 0, 1.5f, 6 + extra + pb);
+        }
         break;
-    case SP_GRASP:
+    case SP_ECLIPSE:
+        d = dm; r = capr(100.0f * ar, 170.0f, &d);
+        k = add_fx(FX_NOVA, P.x, P.y, 0.6f, r, d, c->col);
+        fx_spell(k, s); shake = fmaxf2(shake, 3.0f);
+        break;
+    case SP_BLOODRITE:
+        if (P.hp > P.maxhp * 0.2f) {                         /* blood magic: you pay in life */
+            P.hp -= P.maxhp * 0.02f;
+            d = dm; r = capr(110.0f * ar, 170.0f, &d);
+            k = add_fx(FX_NOVA, P.x, P.y, 0.5f, r, d, c->col);
+            fx_spell(k, s);
+        }
+        break;
+    case SP_HEMO:
+        for (i = 0; i < n; i++) {
+            d = dm; spot(240.0f, &x, &y);
+            r = capr(46.0f * ar, 70.0f, &d);
+            k = add_fx(FX_CLOUD, x, y, 3.5f, r, d, c->col);
+            fx_spell(k, s); if (k >= 0) FX[k].tick = 0.1f;
+        }
+        break;
+    case SP_TENDRILS:
         for (i = 0; i < n; i++) {
             d = dm; spot(220.0f, &x, &y);
-            r = capr(24.0f * ar, 42.0f, &d);
-            k = add_fx(FX_GRASP, x, y, 0.6f, r, d, c->col); fx_spell(k, s);
+            r = capr(20.0f * ar, 34.0f, &d);
+            k = add_fx(FX_SPIKE, x, y, 0.5f, r, d, c->col);
+            fx_spell(k, s);
+        }
+        break;
+    case SP_REAPER:
+        d = dm; r = capr(80.0f * ar, 115.0f, &d);
+        k = add_fx(FX_REAP, P.x, P.y, 0.5f, r, d, c->col);
+        fx_spell(k, s); if (k >= 0) { FX[k].n = n; FX[k].x2 = rr(0, 6.28f); }
+        break;
+    case SP_GRAVITY:
+        d = dm; r = capr(150.0f * ar, 190.0f, &d);
+        k = add_fx(FX_PULL, P.x, P.y, 0.6f, r, d, c->col);
+        fx_spell(k, s);
+        break;
+    case SP_FLYSWORD:
+        for (i = 0; i < n; i++) {
+            aim_dir(i, &ux, &uy);
+            add_proj(4, s, P.x, P.y, ux * 260.0f, uy * 260.0f, dm, 6.0f * c->size, 0.7f, 1.5f, 999);
         }
         break;
     default: break;
@@ -1201,6 +1200,7 @@ static void orbit_geom(int s, int i, float da, float *ox, float *oy, float *orr)
     switch (s) {
     case SP_ORBS:    R = 46.0f * am * (1.0f + 0.5f * (c->size - 1.0f)); a = P.orbang + 6.2832f * (float)i / n - da; *orr = 4.5f * c->size; break;
     case SP_SPIRITS: R = 82.0f * am * (1.0f + 0.4f * (c->size - 1.0f)); a = -P.orbang * 0.7f + 6.2832f * (float)i / n + da; *orr = 6.5f * c->size; break;
+    case SP_SWORDS:  R = (30.0f + 38.0f * (0.5f + 0.5f * sinf(P.orbang * 2.0f + (float)i * 1.7f))) * am; a = P.orbang * 0.9f + 6.2832f * (float)i / n - da; *orr = 7.0f * c->size; break;
     case SP_SCYTHES: R = 60.0f * am * (1.0f + 0.3f * (c->size - 1.0f)); a = P.orbang * 1.25f + 6.2832f * (float)i / n - da; *orr = 9.0f * c->size; break;
     default:
         if (i < c->n) { R = 40.0f * am; a = P.orbang * 1.1f + 6.2832f * (float)i / (float)c->n - da; *orr = 5.0f * c->size; }
@@ -1233,9 +1233,9 @@ static void update_spells(float dt) {
             if (P.echo[s] <= 0) { cast_scale = 0.6f; cast(s); cast_scale = 1.0f; P.echo[s] = -1.0f; }
         } else if (P.echo[s] < 0 && P.cdt[s] > 0) P.echo[s] = 0;
     }
-    if (P.sp[SP_ORBS] || P.sp[SP_SPIRITS] || P.sp[SP_SCYTHES] || P.sp[SP_ASTRAL]) P.orbang += dt * 2.8f;
-    for (k = 0; k < 4; k++) {                                  /* orbiters: no entities, pure math */
-        static const int ids[4] = {SP_ORBS, SP_SPIRITS, SP_SCYTHES, SP_ASTRAL};
+    if (P.sp[SP_ORBS] || P.sp[SP_SPIRITS] || P.sp[SP_SCYTHES] || P.sp[SP_ASTRAL] || P.sp[SP_SWORDS] || P.sp[SP_RAYS]) P.orbang += dt * 2.8f;
+    for (k = 0; k < 5; k++) {                                  /* orbiters: no entities, pure math */
+        static const int ids[5] = {SP_ORBS, SP_SPIRITS, SP_SCYTHES, SP_ASTRAL, SP_SWORDS};
         int s2 = ids[k], tot;
         const SpellCalc *c = &Cs[s2];
         if (!P.sp[s2]) continue;
@@ -1248,6 +1248,26 @@ static void update_spells(float dt) {
                 if (!e->alive || e->oc[k] > 0) continue;
                 dx = e->x - ox; dy = e->y - oy; rr2 = orr + e->r;
                 if (dx * dx + dy * dy < rr2 * rr2) { e->oc[k] = 0.45f; deal(e, c->dmg, s2, 0); }
+            }
+        }
+    }
+    if (P.sp[SP_RAYS]) {                                       /* rotating beams of light */
+        const SpellCalc *c = &Cs[SP_RAYS];
+        P.raycd -= dt;
+        if (P.raycd <= 0) {
+            float len = fminf2(190.0f * S.area * c->areaM * c->size, 270.0f), w = (5.0f + (float)c->tier) * c->size;
+            P.raycd += 0.3f;
+            for (i = 0; i < c->n; i++) {
+                float ux = cosf(P.orbang * 0.45f + 6.2832f * (float)i / (float)c->n), uy = sinf(P.orbang * 0.45f + 6.2832f * (float)i / (float)c->n);
+                for (j = 0; j < MAX_E; j++) {
+                    Enemy *e = &E[j]; float rx, ry, t, perp;
+                    if (!e->alive) continue;
+                    rx = e->x - P.x; ry = e->y - P.y;
+                    t = rx * ux + ry * uy;
+                    if (t < 0 || t > len) continue;
+                    perp = rx * uy - ry * ux; if (perp < 0) perp = -perp;
+                    if (perp < w + e->r) deal(e, c->dmg, SP_RAYS, 0);
+                }
             }
         }
     }
@@ -1305,19 +1325,6 @@ static void update_proj(float dt) {
         if (!p->alive) continue;
         p->life -= dt;
         if (p->life <= 0) { if (p->type == 1) explode(p); p->alive = 0; continue; }
-        if (p->type == 5 && p->hover > 0) {                            /* a sword hovering around the mage, waiting for the order */
-            float a = p->ang + (float)frame * 0.012f, R = 30.0f + 5.0f * (float)(p->idx & 1);
-            p->hover -= dt;
-            p->vx = cosf(a); p->vy = sinf(a);
-            p->x = P.x + p->vx * R; p->y = P.y - 6.0f + p->vy * R * 0.75f;
-            if (p->hover <= 0) {                                       /* strike */
-                Enemy *t = (p->idx == 0) ? nearest(p->x, p->y, 300.0f) : rand_target(p->x, p->y, 300.0f);
-                if (!t) t = nearest(p->x, p->y, 320.0f);
-                if (t) { float dx = t->x - p->x, dy = t->y - p->y, dd = sqrtf(dx * dx + dy * dy) + 0.001f; p->vx = dx / dd * 380.0f; p->vy = dy / dd * 380.0f; }
-                else { p->vx *= 380.0f; p->vy *= 380.0f; }
-            }
-            continue;
-        }
         if (p->type == 0 || p->homing) {                              /* gentle homing, rescanned rarely */
             if (p->tgt < 0 || !E[p->tgt].alive || ((i + frame) & 15) == 0) {
                 Enemy *t = nearest(p->x, p->y, 260.0f);
@@ -1346,7 +1353,6 @@ static void update_proj(float dt) {
             if (dx * dx + dy * dy < rr2 * rr2) {
                 if (p->type == 1) { explode(p); p->alive = 0; break; }
                 deal(e, p->dmg, p->spell, slow); p->hist[p->hn++ & 3] = j;
-                if (p->type == 6 && e->alive) e->curse = fmaxf2(e->curse, 2.2f);       /* shadow brand */
                 if ((p->mods & B(M_SPLIT)) && p->gen == 0) {            /* splits into three small shards */
                     int q;
                     for (q = 0; q < 3; q++) {
@@ -1377,7 +1383,7 @@ static void update_fx(float dt) {
                     Enemy *e = &E[j]; float dx, dy, rr2;
                     if (!e->alive || e->novaid == f->id) continue;
                     dx = e->x - f->x; dy = e->y - f->y; rr2 = rad + e->r;
-                    if (dx * dx + dy * dy < rr2 * rr2) { e->novaid = f->id; deal(e, f->dmg, f->spell, slow); if (f->spell == SP_DAWN && e->alive) e->stun = fmaxf2(e->stun, e->boss ? 0.15f : 0.9f); }
+                    if (dx * dx + dy * dy < rr2 * rr2) { e->novaid = f->id; deal(e, f->dmg, f->spell, slow); }
                 }
             }
         } else if (f->type == FX_METEOR && f->t >= f->dur) {
@@ -1395,70 +1401,37 @@ static void update_fx(float dt) {
                 shake = fmaxf2(shake, 6.0f);
             }
             f->alive = 0; continue;
-        } else if (f->type == FX_GRAV) {
-            float k1 = f->t / f->dur, pr = f->r * 1.6f, pw = (50.0f + 230.0f * k1) * dt;
-            for (j = 0; j < MAX_E; j++) {
-                Enemy *e = &E[j]; float dx = f->x - e->x, dy = f->y - e->y, d2;
-                if (!e->alive) continue;
-                d2 = dx * dx + dy * dy;
-                if (d2 < pr * pr && d2 > 9.0f) {
-                    float d = sqrtf(d2), pull = e->boss ? pw * 0.25f : pw;
-                    e->x += dx / d * pull; e->y += dy / d * pull;
-                    if (e->slow < 0.3f) e->slow = 0.3f;
-                }
-            }
+        } else if (f->type == FX_FALL && f->t >= f->dur) {              /* spear / sword lands */
+            aoe_s(f->x, f->y, f->r, f->dmg, f->spell, 0);
+            f->type = FX_FALLOUT; f->t = 0; f->dur = 0.4f; continue;
+        } else if (f->type == FX_SOLAR) {
             f->tick -= dt;
-            if (f->tick <= 0) { aoe_s(f->x, f->y, f->r * 0.8f, f->dmg * 0.3f, f->spell, 0.5f); f->tick += 0.3f; }
-            if (f->t >= f->dur) {                                   /* collapse */
-                float rc = f->r * 1.15f; int kk;
-                aoe_s(f->x, f->y, rc, f->dmg * 3.0f, f->spell, 0.8f);
-                kk = add_fx(FX_EXPL, f->x, f->y, 0.42f + 0.04f * (float)f->tier, rc, 0, f->col);
-                if (kk >= 0) { FX[kk].tier = f->tier; FX[kk].var = 1; }
-                shake = fmaxf2(shake, 4.0f + (float)f->tier);
+            if (f->tick <= 0) { aoe_s(f->x, f->y, f->r, f->dmg, f->spell, 0); f->tick += 0.35f; }
+        } else if (f->type == FX_REAP) {                                /* scythes sweep a full circle */
+            float prog = fminf2(f->t / f->dur, 1.0f), sect = 6.2832f / (float)(f->n > 0 ? f->n : 1);
+            f->x = P.x; f->y = P.y;
+            for (j = 0; j < MAX_E; j++) {
+                Enemy *e = &E[j]; float dx, dy, rr2, ang, rel;
+                if (!e->alive || e->novaid == f->id) continue;
+                dx = e->x - f->x; dy = e->y - f->y; rr2 = f->r + e->r;
+                if (dx * dx + dy * dy >= rr2 * rr2) continue;
+                ang = atan2f(dy, dx) - f->x2;
+                rel = fmodf(ang, sect); if (rel < 0) rel += sect;
+                if (rel <= prog * sect) { e->novaid = f->id; deal(e, f->dmg, f->spell, 0); }
+            }
+        } else if (f->type == FX_PULL) {                                /* gravity collapses toward the mage */
+            float k = fminf2(f->t / f->dur, 1.0f);
+            f->x = P.x; f->y = P.y;
+            for (j = 0; j < MAX_E; j++) {
+                Enemy *e = &E[j]; float dx = P.x - e->x, dy = P.y - e->y, d2 = dx * dx + dy * dy;
+                if (!e->alive || d2 > f->r * f->r || d2 < 25.0f) continue;
+                { float d = sqrtf(d2), pull = (e->boss ? 0.3f : 1.0f) * (160.0f + 220.0f * k) * dt; e->x += dx / d * pull; e->y += dy / d * pull; }
+            }
+            if (f->t >= f->dur) {
+                aoe_s(P.x, P.y, 70.0f, f->dmg, f->spell, 1.0f);
+                shake = fmaxf2(shake, 4.0f);
                 f->alive = 0; continue;
             }
-        } else if (f->type == FX_LSPEAR && f->t >= f->dur) {
-            int kk, q;
-            aoe_s(f->x, f->y, f->r, f->dmg, f->spell, 0);
-            if (f->var) for (q = 0; q < MAX_E; q++) { Enemy *e = &E[q]; float dx = e->x - f->x, dy = e->y - f->y; if (e->alive && dx * dx + dy * dy < (f->r + e->r) * (f->r + e->r)) e->curse = fmaxf2(e->curse, 2.5f); }
-            kk = add_fx(FX_EXPL, f->x, f->y, 0.3f + 0.03f * (float)f->tier, f->r * 1.35f, 0, f->spell == SP_TWILIGHT ? (f->var ? RGB(150, 70, 230) : RGB(255, 238, 170)) : f->col);
-            if (kk >= 0) { FX[kk].tier = f->tier; FX[kk].var = f->var; }
-            f->alive = 0; continue;
-        } else if (f->type == FX_RITE && f->t >= f->dur) {
-            float healed = 0; int q, kk;
-            for (q = 0; q < MAX_E; q++) {
-                Enemy *e = &E[q]; float dx = e->x - f->x, dy = e->y - f->y, rr2 = f->r + e->r;
-                if (!e->alive || dx * dx + dy * dy >= rr2 * rr2) continue;
-                deal(e, f->dmg, f->spell, 0); healed += f->dmg * 0.05f;
-                if (e->alive) { if (e->burn < 3.0f) e->burn = 3.0f; e->burnd = fmaxf2(e->burnd, f->dmg * 0.2f); }
-            }
-            P.hp = fminf2(P.maxhp, P.hp + fminf2(healed, P.maxhp * 0.03f));
-            kk = add_fx(FX_EXPL, f->x, f->y, 0.3f, f->r, 0, f->col); if (kk >= 0) FX[kk].tier = f->tier;
-            shake = fmaxf2(shake, 3.0f);
-            f->type = FX_RITEOUT; f->t = 0; f->dur = 0.6f; continue;
-        } else if (f->type == FX_SLASH) {
-            f->x = P.x; f->y = P.y;
-            if (f->tick > 0) {
-                f->tick -= dt;
-                if (f->tick <= 0) {                                 /* the blade passes: everything in the arc is hit */
-                    int q;
-                    f->tick = -1.0f;
-                    for (q = 0; q < MAX_E; q++) {
-                        Enemy *e = &E[q]; float dx = e->x - f->x, dy = e->y - f->y, dd = sqrtf(dx * dx + dy * dy);
-                        if (!e->alive || dd > f->r + e->r) continue;
-                        if (dd < e->r + 8.0f || dx * f->x2 + dy * f->y2 >= 0.5f * dd) deal(e, f->dmg, f->spell, 0);
-                    }
-                }
-            }
-        } else if (f->type == FX_GRASP && f->t >= f->dur) {
-            int q;
-            for (q = 0; q < MAX_E; q++) {
-                Enemy *e = &E[q]; float dx = e->x - f->x, dy = e->y - f->y, rr2 = f->r + e->r;
-                if (!e->alive || dx * dx + dy * dy >= rr2 * rr2) continue;
-                deal(e, f->dmg, f->spell, 0);
-                if (e->alive) e->stun = fmaxf2(e->stun, e->boss ? 0.25f : 1.2f);
-            }
-            f->type = FX_GRASPOUT; f->t = 0; f->dur = 0.5f; continue;
         } else if (f->type == FX_SPIKE && f->t >= f->dur) {
             aoe_s(f->x, f->y, f->r, f->dmg, f->spell, 0);
             f->type = FX_SPIKEOUT; f->t = 0; f->dur = 0.35f; continue;
@@ -1618,7 +1591,7 @@ static void start_run(void) {
     memset(GM, 0, sizeof GM); memset(FX, 0, sizeof FX); memset(&P, 0, sizeof P);
     memset(Cs, 0, sizeof Cs);
     P.fx_ = 1; P.lvl = 1; P.xpneed = need_xp(1);
-    shake = 0; cast_scale = 1.0f; light_boost = 0; flash_t = 0; circ_pulse = 0;
+    shake = 0; cast_scale = 1.0f;
     dbg_log("start_run: arrays cleared");
     P.sp[CH[sel_char].start] = 1;
     if (sel_char == 4) P.sp[SP_AURA] = 1;        /* Solene also starts with Holy Ground */
@@ -1693,9 +1666,6 @@ static void update_play(const Input *in, float dt) {
     trace("u:begin");
     bud_chain = 8; bud_expl = 6; bud_grav = 3; bud_linger = 2;
     shake *= 0.9f; if (shake < 0.2f) shake = 0;
-    if (light_boost > 0) light_boost -= dt * 0.8f;
-    if (flash_t > 0) flash_t -= dt;
-    if (circ_pulse > 0) circ_pulse -= dt * 2.5f;
     P.t += dt; eff = stage_off + P.t; m = eff / 60.0f;
     mx = (float)((in->buttons & BTN_RIGHT) ? 1 : 0) - (float)((in->buttons & BTN_LEFT) ? 1 : 0) + (float)in->ax / 127.0f;
     my = (float)((in->buttons & BTN_DOWN) ? 1 : 0) - (float)((in->buttons & BTN_UP) ? 1 : 0) + (float)in->ay / 127.0f;
@@ -1841,26 +1811,18 @@ static unsigned lighten(unsigned c, int add) {
 }
 static unsigned with_alpha(unsigned c, int a) { if (a < 0) a = 0; if (a > 255) a = 255; return (c & 0x00FFFFFFu) | ((unsigned)a << 24); }
 #define WHITE RGB(255, 255, 255)
+static unsigned thash(int x, int y, int s);
 
 /* Render governor: sprites drawn last frame pick this frame's level of detail (0 full, 1 lean, 2 minimal),
-   and a hard cap keeps the PSP draw list from ever overflowing.
-   Everything is drawn in passes. SOLID passes use normal alpha blending, GLOW passes add light on top.
-   A draw function is called once per pass and only issues the primitives that belong to that pass. */
-#define WORLD_SPR_CAP 3200
+   and a hard cap keeps the PSP draw list from ever overflowing. */
+#define WORLD_SPR_CAP 2200
 static int wcount = 0, lod = 0, deco_left = 0;
-static int cur_blend = 0, cur_smooth = 0;
-static float lamp_x, lamp_y;
-static void set_smooth(int m) { if (m != cur_smooth) { cur_smooth = m; gfx_smooth(m); } }
-static void set_blend(int m) { if (m != cur_blend) { cur_blend = m; gfx_blend(m); } set_smooth(m); }
-#define SOLID (cur_blend == 0)
-#define GLOWING (cur_blend == 1 && !safe_mode)
-#define YSQ 0.82f                                                   /* ground circles are squashed a little: top-down with a hint of tilt */
 
 static void spr(int id, float x, float y, float w, float h, unsigned col, int flip) {
     int u, v, uw, vh;
     if (safe_mode) {                                   /* safe mode: no textures at all, flat coloured shapes */
         if (id == SPR_WHITE || id == SPR_DISC) gfx_rect((int)x, (int)y, (int)w, (int)h, col);
-        else if (id >= SPR_GLOW && id < SPR_GEM) { }
+        else if (id >= SPR_GLOW && id <= SPR_VIG_R) { }
         else if (id >= SPR_TILE && id < SPR_PROP) gfx_rect((int)x, (int)y, (int)w, (int)h, (spr_avg(id) & 0x00FFFFFFu) | (col & 0xFF000000u));
         else gfx_rect((int)(x + w * 0.2f), (int)(y + h * 0.2f), (int)(w * 0.6f), (int)(h * 0.6f), (spr_avg(id) & 0x00FFFFFFu) | (col & 0xFF000000u));
         return;
@@ -1868,113 +1830,39 @@ static void spr(int id, float x, float y, float w, float h, unsigned col, int fl
     spr_uv(id, &u, &v, &uw, &vh);
     gfx_sprite((int)x, (int)y, (int)w, (int)h, u, v, uw, vh, col, flip);
 }
-static void wspr_(int id, float cx, float cy, float w, float h, unsigned col, int flip) {
+static void wspr(int id, float cx, float cy, float w, float h, unsigned col, int flip) {
     float sx = cx - camx + SCR_W / 2 - w / 2, sy = cy - camy + SCR_H / 2 - h / 2;
     if (sx > SCR_W || sy > SCR_H || sx + w < 0 || sy + h < 0) return;
     if (wcount >= WORLD_SPR_CAP) return;
     wcount++;
     spr(id, sx, sy, w, h, col, flip);
 }
-static void wspr(int id, float cx, float cy, float w, float h, unsigned col, int flip) { if (SOLID) wspr_(id, cx, cy, w, h, col, flip); }
-static void aspr(int id, float cx, float cy, float w, float h, unsigned col, int flip) { if (GLOWING) wspr_(id, cx, cy, w, h, col, flip); }
 static void wrect(float x, float y, float w, float h, unsigned c) {
-    int sx, sy;
-    if (!SOLID) return;
-    sx = (int)(x - camx + SCR_W / 2); sy = (int)(y - camy + SCR_H / 2);
+    int sx = (int)(x - camx + SCR_W / 2), sy = (int)(y - camy + SCR_H / 2);
     if (sx > SCR_W || sy > SCR_H || sx + (int)w < 0 || sy + (int)h < 0) return;
     if (wcount >= WORLD_SPR_CAP) return;
     wcount++;
     gfx_rect(sx, sy, (int)w < 1 ? 1 : (int)w, (int)h < 1 ? 1 : (int)h, c);
 }
-static void arect(float x, float y, float w, float h, unsigned c) {
-    int sx, sy;
-    if (!GLOWING) return;
-    sx = (int)(x - camx + SCR_W / 2); sy = (int)(y - camy + SCR_H / 2);
-    if (sx > SCR_W || sy > SCR_H || sx + (int)w < 0 || sy + (int)h < 0) return;
-    if (wcount >= WORLD_SPR_CAP) return;
-    wcount++;
-    gfx_rect(sx, sy, (int)w < 1 ? 1 : (int)w, (int)h < 1 ? 1 : (int)h, c);
-}
-static void dot(float x, float y, float r, unsigned c) {            /* solid disc */
-    if (!SOLID) return;
+static void dot(float x, float y, float r, unsigned c) {
     if (r < 2.0f) { wrect(x - r, y - r, r * 2, r * 2, c); return; }
     wspr(SPR_DISC, x, y, r * 2, r * 2, c, 0);
 }
-static void adot(float x, float y, float r, unsigned c) {           /* hard-edged light */
-    if (!GLOWING) return;
-    if (r < 2.0f) { arect(x - r, y - r, r * 2, r * 2, c); return; }
-    aspr(SPR_DISC, x, y, r * 2, r * 2, c, 0);
-}
-static void bead(float x, float y, float r, unsigned c) { if (cur_blend) adot(x, y, r, c); else dot(x, y, r, c); }
-static void halo(float x, float y, float r, unsigned col, int a) {  /* soft glow, limited by a per-frame budget */
-    if (!GLOWING || deco_left <= 0) return;
+static void halo(float x, float y, float r, unsigned col, int a) {      /* soft glow, limited by a per-frame budget */
+    if (deco_left <= 0 || safe_mode) return;
     deco_left--;
-    aspr(SPR_GLOW, x, y, r * 2, r * 2, with_alpha(col, (a * 3) / 4), 0);
-}
-static void spark(float x, float y, float s, unsigned col) {         /* four-point star of light */
-    if (!GLOWING || deco_left <= 0) return;
-    deco_left--;
-    aspr(SPR_SPARK, x, y, s, s, col, 0);
+    wspr(SPR_GLOW, x, y, r * 2.2f, r * 2.2f, with_alpha(col, a + a / 4), 0);
 }
 static void ringd(float x, float y, float r, unsigned c, float d) {     /* ring made of beads */
     int i, step = (r < 40.0f ? 4 : (r < 90.0f ? 2 : 1)) << lod;
     if (step > 16) step = 16;
-    for (i = 0; i < RN; i += step) bead(x + ctab[i] * r, y + stab[i] * r, d + r * 0.012f, c);
+    for (i = 0; i < RN; i += step) dot(x + ctab[i] * r, y + stab[i] * r, d + r * 0.012f, c);
 }
-static void ring_s(float x, float y, float r, unsigned c, float bead_) { /* smooth ring sprite (beads in safe mode) */
-    if (safe_mode) { if (SOLID) ringd(x, y, r, c, bead_); return; }
-    if (!GLOWING) return;
-    if (lod >= 2) ringd(x, y, r, c, bead_);
-    else aspr(SPR_RING, x, y, r * 2.286f, r * 2.286f * YSQ, c, 0);
+static void ring_s(float x, float y, float r, unsigned c, float bead) { /* smooth ring sprite (beads in safe mode) */
+    if (safe_mode || lod >= 2) ringd(x, y, r, c, bead);
+    else wspr(SPR_RING, x, y, r * 2.286f, r * 2.286f, c, 0);
 }
 static int dir8(float vx, float vy) { return ((int)floorf(atan2f(vy, vx) * 1.2732395f + 0.5f)) & 7; }
-static float fclamp01(float v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
-
-/* a straight run of beads: solid core in the solid pass, soft light in the glow pass */
-static int line_n(float len, float step) {
-    int n;
-    step *= (float)(1 << lod);
-    if (step < 2.0f) step = 2.0f;
-    n = (int)(len / step); if (n < 1) n = 1; if (n > 26) n = 26;
-    return n;
-}
-static void core_line(float x1, float y1, float x2, float y2, float w, unsigned c) {
-    int j, n;
-    float dx = x2 - x1, dy = y2 - y1;
-    if (!SOLID) return;
-    n = line_n(sqrtf(dx * dx + dy * dy), w * 1.0f);
-    for (j = 0; j <= n; j++) { float u = (float)j / (float)n; dot(x1 + dx * u, y1 + dy * u, w, c); }
-}
-static void glow_line(float x1, float y1, float x2, float y2, float w, unsigned c, int a) {
-    int j, n;
-    float dx = x2 - x1, dy = y2 - y1;
-    if (!GLOWING) return;
-    n = line_n(sqrtf(dx * dx + dy * dy), w * 1.1f);
-    for (j = 0; j <= n; j++) { float u = (float)j / (float)n; halo(x1 + dx * u, y1 + dy * u, w * 2.2f, c, a); }
-}
-
-/* ---- magic circle layers: rotate by cross-fading pre-rotated frames ---- */
-static void rot_layer(int base, float turns, float x, float y, float sz, unsigned col, int a) {
-    float u = turns - floorf(turns), fp = u * 4.0f, fr;
-    int i0 = (int)fp, i1;
-    if (i0 > 3) i0 = 3;
-    fr = fp - (float)i0; i1 = (i0 + 1) & 3;
-    if (a * (1.0f - fr) > 3.0f) aspr(base + i0, x, y, sz, sz * YSQ, with_alpha(col, (int)((float)a * (1.0f - fr))), 0);
-    if (a * fr > 3.0f) aspr(base + i1, x, y, sz, sz * YSQ, with_alpha(col, (int)((float)a * fr)), 0);
-}
-/* layers: 1 outer ring, 2 hexagram, 4 glyph ring, 8 octagram */
-static void rune(float x, float y, float R, unsigned col, int a, float spin, int layers) {
-    float sz = R * 2.18f;
-    if (!GLOWING || deco_left <= 0 || lod >= 2) return;
-    a = (a * 4) / 5;
-    if (a > 255) a = 255;
-    if (a < 4) return;
-    deco_left -= 2;
-    if (layers & 1) aspr(SPR_CIRC_RING, x, y, sz, sz * YSQ, with_alpha(col, a), 0);
-    if (layers & 2) rot_layer(SPR_CIRC_HEX, spin / 1.0472f, x, y, sz, col, a);
-    if (layers & 4) rot_layer(SPR_CIRC_RUNE, -spin * 0.7f / 1.0472f, x, y, sz, col, (a * 4) / 5);
-    if (layers & 8) rot_layer(SPR_CIRC_OCT, spin * 1.3f / 0.7854f, x, y, sz, col, (a * 4) / 5);
-}
 
 static void draw_bar(int x, int y, int w, int h, float f, unsigned fg, unsigned bg) {
     if (f < 0) f = 0;
@@ -1984,85 +1872,50 @@ static void draw_bar(int x, int y, int w, int h, float f, unsigned fg, unsigned 
 }
 static void shade_screen(int a) { gfx_rect(0, 0, SCR_W, SCR_H, RGBA(0, 0, 0, a)); }
 
-/* a spear drawn from beads: tapered shaft, sharp head. dark spears are black with a rim of coloured light. */
-static void spear(float tx, float ty, float ux, float uy, float len, float w, int dark, unsigned col, int tier) {
-    int j, m = line_n(len, w * 1.3f);
-    float nx = -uy, ny = ux;
-    for (j = 0; j <= m; j++) {
-        float s = (float)j / (float)m, rad = (s < 0.82f) ? w * (0.30f + 0.62f * s) : w * (0.82f - (s - 0.82f) * 3.0f);
-        float px = tx - ux * len * (1.0f - s), py = ty - uy * len * (1.0f - s);
-        if (rad < 0.7f) rad = 0.7f;
-        if (SOLID) dot(px, py, rad, dark ? RGB(10, 4, 20) : RGB(255, 250, 225));
-        else if (GLOWING) {
-            if (dark) { unsigned rim = lighten(col, 45); adot(px + nx * rad * 1.05f, py + ny * rad * 1.05f, 1.2f, rim); adot(px - nx * rad * 1.05f, py - ny * rad * 1.05f, 1.2f, rim); halo(px, py, rad * 2.6f, col, 40); }
-            else halo(px, py, rad * 2.8f, col, 90 + 8 * tier);
-        }
-    }
-    halo(tx, ty, w * (3.2f + 0.5f * (float)tier), dark ? lighten(col, 70) : WHITE, dark ? 170 : 210);
-    if (tier >= 2) spark(tx, ty, w * 4.5f, dark ? lighten(col, 110) : WHITE);
-    if (tier >= 3) halo(tx - ux * len * 0.5f, ty - uy * len * 0.5f, len * 0.55f, col, 40);
-}
-
-/* ---- spell visuals: every spell has 5 tiers (0..4) that add glow, trails, runes, sparks and light ---- */
+/* ---- spell visuals: every spell has 5 tiers (0..4) that add glow, trails, sparks as it levels ---- */
 static void draw_proj(const Proj *p) {
     int t = p->tier, k;
     unsigned col = Cs[p->spell].col;
-    float r = p->r, x = p->x, y = p->y, sx = -p->vx * 0.022f, sy = -p->vy * 0.022f, tf = (float)t;
-    float sp = sqrtf(p->vx * p->vx + p->vy * p->vy) + 0.001f, ux = p->vx / sp, uy = p->vy / sp;
-    if (p->gen == 1) { halo(x, y, r * 3.0f, col, 150); spark(x, y, r * 4.0f, lighten(col, 60)); dot(x, y, r * 0.7f, lighten(col, 80)); return; }
+    float r = p->r, x = p->x, y = p->y, sx = -p->vx * 0.022f, sy = -p->vy * 0.022f;
+    if (p->gen == 1) { halo(x, y, r * 3.0f, col, 140); wspr(SPR_SPARK, x, y, r * 4.5f, r * 4.5f, lighten(col, 70), 0); return; }
     switch (p->type) {
-    case 0:                                                  /* bolts */
-        dot(x, y, r, lighten(col, 25 * t));
-        if (t >= 2) dot(x, y, r * 0.55f, WHITE);
-        halo(x, y, r * (4.4f + 0.7f * tf), col, 125 + 15 * t);
-        for (k = 1; k <= 2 + 2 * t; k++) halo(x + sx * (float)k * 1.5f, y + sy * (float)k * 1.5f, r * (3.2f - 0.2f * (float)k > 1.2f ? 3.2f - 0.2f * (float)k : 1.2f), col, 125 - 9 * k);
-        adot(x, y, r * 0.5f, WHITE);
-        if (t >= 3) { int a = (int)((frame * 3u + (unsigned)(p->tgt + 1) * 5u) & (RN - 1)); spark(x + ctab[a] * r * 3.0f, y + stab[a] * r * 3.0f, 9, WHITE); spark(x - ctab[a] * r * 3.0f, y - stab[a] * r * 3.0f, 9, col); }
-        if (t >= 4) rune(x, y, r * 5.0f, col, 150, (float)frame * 0.12f, 1 | 2);
+    case 0:
+        halo(x, y, r * (4.2f + 0.5f * (float)t), col, 100 + 10 * t);
+        for (k = 1; k <= 2 + t; k++) halo(x + sx * (float)k * 1.6f, y + sy * (float)k * 1.6f, r * (3.2f - 0.3f * (float)k), col, 150 - 18 * k);
+        dot(x, y, r * 1.1f, lighten(col, 25 * t));
+        dot(x, y, r * 0.6f, WHITE);
+        if (t >= 3) wspr(SPR_SPARK, x, y, r * 7.0f, r * 7.0f, with_alpha(WHITE, 160), 0);
+        if (t >= 4) { int a = (int)((frame * 3u + (unsigned)(p->tgt + 1) * 5u) & (RN - 1)); wspr(SPR_SPARK, x + ctab[a] * r * 3.0f, y + stab[a] * r * 3.0f, 9, 9, WHITE, 0); }
         break;
-    case 1:                                                  /* fireball */
-        if (t >= 2) for (k = 1; k <= 1 + t; k++) dot(x + sx * (float)k * 2.6f, y + sy * (float)k * 2.6f - (float)k, r * (0.9f - 0.1f * (float)k), RGBA(36, 12, 6, 150));   /* dark smoke */
+    case 1:                                                   /* fireball: hot orange orb with an ember tail */
+        halo(x, y, r * (5.0f + 0.4f * (float)t), RGB(255, 80, 20), 130 + 12 * t);
+        halo(x, y, r * 3.0f, RGB(255, 160, 50), 150);
+        for (k = 1; k <= 3 + t; k++) {
+            unsigned h = thash((int)p->x + k, (int)p->y, k);
+            dot(x + sx * (float)k * 1.9f + (float)(h & 3) - 1.5f, y + sy * (float)k * 1.9f + (float)((h >> 4) & 3) - 1.5f, r * (0.9f - 0.1f * (float)k), (k & 1) ? RGBA(255, 110, 20, 190) : RGBA(255, 200, 60, 190));
+        }
         dot(x, y, r, lighten(col, 10));
-        dot(x, y, r * 0.6f, RGB(255, 235, 150));
-        halo(x, y, r * (5.0f + 0.5f * tf), RGB(255, 90, 20), 140 + 12 * t);
-        for (k = 1; k <= 2 + t * 2; k++) halo(x + sx * (float)k * 1.8f, y + sy * (float)k * 1.8f, r * (2.6f - 0.15f * (float)k > 0.9f ? 2.6f - 0.15f * (float)k : 0.9f), (k & 1) ? RGB(255, 110, 20) : RGB(255, 200, 60), 150 - 10 * k);
-        adot(x, y, r * 0.55f, WHITE);
-        if (t >= 3) { int a = (int)((frame * 5u) & (RN - 1)); spark(x + ctab[a] * r * 3.0f, y + stab[a] * r * 3.0f, 9, RGB(255, 220, 120)); halo(x, y, r * 9.0f, RGB(255, 100, 30), 50); }
-        if (t >= 4) rune(x, y, r * 6.0f, RGB(255, 120, 40), 140, (float)frame * 0.15f, 1 | 8);
+        dot(x, y, r * 0.65f, RGB(255, 235, 150));
+        if (t >= 3) dot(x, y, r * 0.3f, WHITE);
         break;
-    case 4:                                                  /* boomerang */
-        wspr(SPR_BOOM + ((frame >> 2) & 3), x, y, 32, 32, lighten(col, 40), 0);
-        halo(x, y, 18.0f + 3.0f * tf, col, 120);
-        for (k = 1; k <= t; k++) aspr(SPR_BOOM + ((frame >> 2) & 3), x + sx * (float)k * 5.0f, y + sy * (float)k * 5.0f, 32, 32, with_alpha(col, 120 - 25 * k), 0);
-        if (t >= 3) halo(x, y, 34, col, 50);
+    case 4:
+        halo(x, y, 18.0f + 2.0f * (float)t, col, 110);
+        if (p->spell == SP_FLYSWORD) wspr(SPR_DIR + 24 + dir8(p->vx, p->vy), x, y, 34, 34, lighten(col, 30), 0);
+        else wspr(SPR_BOOM + ((frame >> 2) & 3), x, y, 32, 32, lighten(col, 40), 0);
         break;
-    case 5: {                                                /* spectral sword */
-        float sz = 30.0f + 3.0f * tf;
-        int d = dir8(p->vx, p->vy);
-        wspr(SPR_SWORD + d, x, y, sz, sz, lighten(col, 35 + 10 * t), 0);
-        aspr(SPR_SWORD + d, x, y, sz, sz, with_alpha(col, 70 + 20 * t), 0);                 /* the blade glows */
-        halo(x + ux * 8.0f, y + uy * 8.0f, 11.0f + 2.0f * tf, col, 130);
-        if (p->hover <= 0) {
-            for (k = 1; k <= 2 + t; k++) aspr(SPR_SWORD + d, x - ux * (float)k * 7.0f, y - uy * (float)k * 7.0f, sz, sz, with_alpha(col, 110 - 20 * k), 0);
-            halo(x - ux * 14.0f, y - uy * 14.0f, 16.0f, col, 60);
-        } else if (t >= 2) rune(x, y, 12.0f + 2.0f * tf, col, 120, (float)frame * 0.2f, 1 | 4);
-        if (t >= 3) spark(x + ux * 12.0f, y + uy * 12.0f, 11.0f, WHITE);
-    } break;
-    case 6: {                                                /* dark spear */
-        float len = 30.0f + 5.0f * tf;
-        spear(x + ux * len * 0.5f, y + uy * len * 0.5f, ux, uy, len, r * 0.7f + 0.8f, 1, col, t);
-        for (k = 1; k <= t; k++) halo(x - ux * len * 0.5f - ux * (float)k * 6.0f, y - uy * len * 0.5f - uy * (float)k * 6.0f, 6.0f, col, 70 - 10 * k);
-        if (t >= 4) rune(x, y, 15.0f, col, 120, (float)frame * 0.2f, 1 | 2);
-    } break;
-    default: {                                               /* lances, blades, shards */
-        int kind = (p->spell == SP_ICELANCE || p->spell == SP_GLACIER || p->spell == SP_PRISM) ? 0 : 1;
-        float sz = (p->spell == SP_PRISM ? 20.0f : 26.0f) + 3.0f * tf;
-        int d = dir8(p->vx, p->vy);
-        wspr(SPR_DIR + kind * 8 + d, x, y, sz, sz, lighten(col, 30 + 10 * t), 0);
-        halo(x, y, sz * 0.8f, col, 110 + 12 * t);
-        aspr(SPR_DIR + kind * 8 + d, x, y, sz, sz, with_alpha(col, 120), 0);
-        for (k = 1; k <= t; k++) aspr(SPR_DIR + kind * 8 + d, x + sx * (float)k * 4.0f, y + sy * (float)k * 4.0f, sz, sz, with_alpha(col, 100 - 18 * k), 0);
-        if (t >= 3) { halo(x + sx * 2.0f, y + sy * 2.0f, sz * 0.7f, WHITE, 70); spark(x, y, sz * 0.7f, WHITE); }
+    default: {                                          /* lances, blades, shards */
+        int kind = (p->spell == SP_ICELANCE || p->spell == SP_GLACIER || p->spell == SP_PRISM || p->spell == SP_UMBRAL || p->spell == SP_SANGUINE) ? 0 : 1;
+        float sz = (p->spell == SP_PRISM ? 20.0f : 28.0f) + 3.0f * (float)t;
+        if (p->spell == SP_UMBRAL) {                    /* darkness: a black core wrapped in violet light */
+            halo(x, y, sz * 0.8f, col, 170);
+            dot(x, y, sz * 0.32f, RGBA(0, 0, 0, 200));
+            for (k = 1; k <= 2 + t; k++) dot(x + sx * (float)k * 2.0f, y + sy * (float)k * 2.0f, sz * 0.22f, RGBA(10, 0, 20, 170 - 25 * k));
+            wspr(SPR_DIR + dir8(p->vx, p->vy), x, y, sz, sz, RGB(120, 60, 210), 0);
+            break;
+        }
+        halo(x, y, sz * 0.75f, col, 110 + 10 * t);
+        wspr(SPR_DIR + kind * 8 + dir8(p->vx, p->vy), x, y, sz, sz, lighten(col, 30 + 10 * t), 0);
+        if (t >= 3) halo(x + sx * 2.0f, y + sy * 2.0f, sz * 0.5f, WHITE, 90);
     } break;
     }
 }
@@ -2071,390 +1924,293 @@ static void draw_orbiters(int s) {
     const SpellCalc *c = &Cs[s];
     int i, t = c->tier, k, tot = orbit_total(s);
     unsigned col = c->col;
-    float tf = (float)t;
     for (i = 0; i < tot; i++) {
         float ox, oy, orr;
         orbit_geom(s, i, 0, &ox, &oy, &orr);
         switch (s) {
         case SP_ORBS:
-            for (k = 1; k <= 2 + t; k++) {
+            halo(ox, oy, orr * (3.0f + 0.4f * (float)t), col, 90);
+            if (t >= 2) for (k = 1; k <= 2 + (t >= 4); k++) {
                 float tx, ty, tr;
-                orbit_geom(s, i, 0.13f * (float)k, &tx, &ty, &tr);
-                halo(tx, ty, orr * (2.4f - 0.3f * (float)k > 1.0f ? 2.4f - 0.3f * (float)k : 1.0f), col, 130 - 20 * k);
+                orbit_geom(s, i, 0.16f * (float)k, &tx, &ty, &tr);
+                dot(tx, ty, orr * (1.0f - 0.2f * (float)k), with_alpha(col, 150 - 30 * k));
             }
             dot(ox, oy, orr, lighten(col, 20 * t));
-            halo(ox, oy, orr * (4.0f + 0.5f * tf), col, 140);
-            adot(ox, oy, orr * 0.5f, WHITE);
-            if (t >= 3) spark(ox, oy, orr * 5.0f, WHITE);
+            if (t >= 3) dot(ox, oy, orr * 0.5f, WHITE);
             break;
         case SP_SPIRITS: {
+            if (t >= 1) halo(ox, oy, orr * 2.8f, col, 60 + 8 * t);
             for (k = 1; k <= 2 + (t >= 3); k++) {
                 float tx, ty, tr;
                 orbit_geom(s, i, 0.18f * (float)k, &tx, &ty, &tr);
-                aspr(SPR_GHOST + ((frame >> 3) & 1), tx, ty, 28, 28, with_alpha(col, 100 - 28 * k), 0);
+                wspr(SPR_GHOST + ((frame >> 3) & 1), tx, ty, 28, 28, with_alpha(col, 110 - 30 * k), 0);
             }
-            wspr(SPR_GHOST + ((frame >> 3) & 1), ox, oy, 32, 32, with_alpha(lighten(col, 20 * t), 200), 0);
-            aspr(SPR_GHOST + ((frame >> 3) & 1), ox, oy, 32, 32, with_alpha(col, 90), 0);
-            halo(ox, oy, orr * (3.2f + 0.4f * tf), col, 90 + 8 * t);
+            wspr(SPR_GHOST + ((frame >> 3) & 1), ox, oy, 32, 32, with_alpha(lighten(col, 20 * t), 215), 0);
         } break;
         case SP_SCYTHES: {
             int d = dir8(oy - P.y, -(ox - P.x));
-            float sz = 36.0f + 4.0f * tf;
-            for (k = 1; k <= 1 + t; k++) {
-                float tx, ty, tr; int d2;
-                orbit_geom(s, i, 0.17f * (float)k, &tx, &ty, &tr);
-                d2 = dir8(ty - P.y, -(tx - P.x));
-                aspr(SPR_DIR + 16 + d2, tx, ty, sz, sz, with_alpha(col, 110 - 20 * k), 0);
-            }
-            wspr(SPR_DIR + 16 + d, ox, oy, sz, sz, lighten(col, 20 * t), 0);
-            aspr(SPR_DIR + 16 + d, ox, oy, sz, sz, with_alpha(col, 120), 0);
-            halo(ox, oy, orr * 2.8f, col, 80 + 12 * t);
+            halo(ox, oy, orr * 2.4f, col, 60 + 10 * t);
+            wspr(SPR_DIR + 16 + d, ox, oy, 36 + 4 * t, 36 + 4 * t, lighten(col, 20 * t), 0);
+        } break;
+        case SP_SWORDS: {
+            float sz = 30.0f + 3.0f * (float)t;
+            halo(ox, oy, sz * 0.7f, col, 100 + 10 * t);
+            wspr(SPR_DIR + 24 + dir8(ox - P.x, oy - P.y), ox, oy, sz, sz, lighten(col, 20 * t), 0);
         } break;
         default:
-            for (k = 1; k <= 1 + t; k++) {
-                float tx, ty, tr;
-                orbit_geom(s, i, 0.12f * (float)k, &tx, &ty, &tr);
-                halo(tx, ty, orr * 2.0f, col, 110 - 18 * k);
-            }
-            halo(ox, oy, orr * 3.6f, col, 140);
-            spark(ox, oy, orr * 5.5f, lighten(col, 40));
-            adot(ox, oy, orr * 0.7f, WHITE);
+            halo(ox, oy, orr * 3.0f, col, 100);
+            wspr(SPR_SPARK, ox, oy, orr * 5.0f, orr * 5.0f, lighten(col, 40), 0);
+            dot(ox, oy, orr * 0.7f, WHITE);
             break;
         }
     }
-    if (t >= 3) rune(P.x, P.y + 4, s == SP_SPIRITS ? 84.0f * S.area : 62.0f * S.area, col, 70 + 15 * t, (float)frame * (s == SP_SPIRITS ? -0.02f : 0.03f), 1 | 4);   /* the orbit's own circle */
 }
 
 static float aura_pulse(void) { return 1.0f + 0.03f * sinf((float)frame * 0.12f); }
 static void draw_aura(void) {
     int t = Cs[SP_AURA].tier, k;
-    float r = aura_radius() * aura_pulse(), tf = (float)t;
+    float r = aura_radius() * aura_pulse();
     unsigned col = Cs[SP_AURA].col;
-    dot(P.x, P.y, r, with_alpha(col, 10));
-    halo(P.x, P.y, r * 1.05f, col, 38 + 8 * t);
-    ring_s(P.x, P.y, r, with_alpha(col, 150 + 10 * t), 1.0f + 0.6f * tf);
-    if (t >= 1) rune(P.x, P.y, r * 0.96f, lighten(col, 30), 90 + 22 * t, (float)frame * 0.008f, 2 | (t >= 2 ? 4 : 0) | (t >= 3 ? 8 : 0));
+    dot(P.x, P.y, r, with_alpha(col, 18 + 4 * t));
+    ring_s(P.x, P.y, r, with_alpha(col, 140 + 10 * t), 1.0f + 0.6f * (float)t);
+    if (t >= 2) ring_s(P.x, P.y, r * 0.7f, with_alpha(lighten(col, 40), 90), 1.0f);
     if (t >= 3) for (k = 0; k < 6; k++) {
         int a = (k * 10 + (int)(frame >> 1)) & (RN - 1);
-        spark(P.x + ctab[a] * r * 0.85f, P.y + stab[a] * r * 0.85f * YSQ, 11, WHITE);
-    }
-    if (t >= 4) {                                              /* rays of holy light */
-        for (k = 0; k < 12; k++) {
-            float a = (float)k * 0.5236f + (float)frame * 0.01f;
-            glow_line(P.x + cosf(a) * r * 0.55f, P.y + sinf(a) * r * 0.55f, P.x + cosf(a) * r * 1.1f, P.y + sinf(a) * r * 1.1f, 3.0f, col, 60);
-        }
+        wspr(SPR_SPARK, P.x + ctab[a] * r * 0.85f, P.y + stab[a] * r * 0.85f, 10, 10, WHITE, 0);
     }
 }
 
-/* shadow claws rising from the ground */
-static void claws(float x, float y, float r, float grow, float close_, unsigned col, int t) {
-    int i, j, nf = 5 + (t >= 3);
-    for (i = 0; i < nf; i++) {
-        float a = (float)i * (6.2832f / (float)nf) + 0.3f, rad = r * 0.8f * (1.0f - 0.8f * close_), bx = x + cosf(a) * rad, by = y + sinf(a) * rad * YSQ, h = r * (1.3f + 0.1f * (float)t) * grow;
-        for (j = 0; j <= 4; j++) {
-            float u = (float)j / 4.0f, px = bx + (x - bx) * u * u * 0.8f, py = by - h * u;
-            dot(px, py, 2.4f * (1.0f - 0.55f * u) + 0.4f, RGB(10, 3, 20));
-            halo(px, py, 5.0f * (1.0f - 0.4f * u), col, j == 4 ? 190 : 90);
-        }
-    }
-}
-
-static void draw_ground_fx(const Fx *f) {              /* on the floor: drawn under the monsters (solid) and again as light (glow) */
+static void draw_ground_fx(const Fx *f) {              /* drawn under monsters */
     int t = f->tier, b;
     unsigned col = f->col;
-    float r = f->r, k0 = fclamp01(f->t / f->dur), tf = (float)t;
-    switch (f->type) {
-    case FX_METEOR:
-        rune(f->x, f->y, r, RGB(255, 90, 60), 60 + (int)(160.0f * k0), f->t * 3.0f, 1 | 2 | (t >= 2 ? 4 : 0) | (t >= 3 ? 8 : 0));
-        halo(f->x, f->y, r * (0.5f + 0.8f * k0), RGB(255, 60, 30), (int)(50.0f + 90.0f * k0));
-        break;
-    case FX_SPIKE:
-        rune(f->x, f->y, r, RGB(235, 190, 110), 70 + (int)(130.0f * k0), f->t * 4.0f, 1 | (t >= 2 ? 2 : 0));
-        halo(f->x, f->y, r * (0.4f + 0.8f * k0), RGB(220, 160, 80), 80);
-        break;
-    case FX_CLOUD: {
+    float r = f->r;
+    if (f->type == FX_METEOR) {
+        float k = f->t / f->dur;
+        ring_s(f->x, f->y, r, RGBA(255, 80, 60, 170), 1.0f);
+        dot(f->x, f->y, r * k, RGBA(255, 60, 30, 70));
+    } else if (f->type == FX_FALL) {
+        float k = f->t / f->dur;
+        ring_s(f->x, f->y, r, with_alpha(col, 190), 1.0f);
+        dot(f->x, f->y, r * k, with_alpha(col, 70));
+    } else if (f->type == FX_SPIKE) {
+        float k = f->t / f->dur;
+        ring_s(f->x, f->y, r, RGBA(220, 180, 100, 170), 1.0f);
+        dot(f->x, f->y, r * k, RGBA(200, 150, 80, 70));
+    } else if (f->type == FX_CLOUD) {
         int nb = 3 + t - lod * 2, fire = (f->spell == SP_TRAIL || f->spell == SP_PLAGUE);
         float fa = fminf2(1.0f, (f->dur - f->t) / 0.6f);
         if (nb < 1) nb = 1;
-        dot(f->x, f->y, r, with_alpha(col, (int)(26.0f * fa)));
-        halo(f->x, f->y, r * 1.25f, col, (int)((fire ? 70.0f : 38.0f) * fa));
+        dot(f->x, f->y, r, with_alpha(col, (int)(30.0f * fa)));
         for (b = 0; b < nb; b++) {
             int a = (b * 13 + (int)(frame >> 4)) & (RN - 1);
             float rad = r * 0.55f * (0.4f + 0.1f * (float)((b * 7) % 6)), bx = f->x + ctab[a] * rad, by = f->y + stab[a] * rad;
-            dot(bx, by, r * 0.40f, with_alpha(col, (int)(40.0f * fa)));
+            dot(bx, by, r * 0.40f, with_alpha(col, (int)(55.0f * fa)));
             if (fire) {
                 float rise = (float)((frame * 2u + (unsigned)b * 11u) % 24u);
-                halo(bx, by - rise * 0.6f, 8.0f + 1.5f * tf, RGB(255, (int)(220.0f - rise * 5.0f), 60), (int)(220.0f * fa));
-            } else adot(bx, by - (float)((frame + (unsigned)b * 9u) % 26u) * 0.5f, 1.5f, RGBA(200, 255, 140, (int)(190.0f * fa)));
+                wspr(SPR_GLOW, bx, by - rise * 0.6f, 12.0f + 2.0f * (float)t, 12.0f + 2.0f * (float)t, RGBA(255, (int)(220.0f - rise * 5.0f), 60, (int)(210.0f * fa)), 0);
+            } else dot(bx, by - (float)((frame + (unsigned)b * 9u) % 26u) * 0.5f, 1.5f, f->spell == SP_HEMO ? RGBA(255, 120, 130, (int)(190.0f * fa)) : RGBA(220, 255, 160, (int)(170.0f * fa)));
         }
         if (f->spell == SP_CHRONO) {                    /* a clock face on the ground */
             float a = f->t * 4.0f;
-            ring_s(f->x, f->y, r, with_alpha(col, (int)(170.0f * fa)), 1.5f);
-            adot(f->x + cosf(a) * r * 0.9f, f->y + sinf(a) * r * 0.9f * YSQ, 3.0f, WHITE);
-            for (b = 0; b < 12; b += 3) adot(f->x + ctab[b * 5 % RN] * r, f->y + stab[b * 5 % RN] * r * YSQ, 2.0f, with_alpha(WHITE, 180));
-            if (t >= 1) rune(f->x, f->y, r, col, (int)(110.0f * fa), -f->t * 1.5f, 4);
-        } else if (t >= 1) rune(f->x, f->y, r, col, (int)(90.0f * fa), f->t * 0.8f, 1 | (t >= 3 ? 2 : 0));
-    } break;
-    case FX_HOLE: {
+            ring_s(f->x, f->y, r, with_alpha(col, (int)(160.0f * fa)), 1.5f);
+            dot(f->x + cosf(a) * r * 0.9f, f->y + sinf(a) * r * 0.9f, 3.0f, WHITE);
+            for (b = 0; b < 12; b += 3) dot(f->x + ctab[b * 5 % RN] * r, f->y + stab[b * 5 % RN] * r, 2.0f, with_alpha(WHITE, 180));
+        } else if (t >= 1) ring_s(f->x, f->y, r, with_alpha(col, (int)(120.0f * fa)), 1.5f);
+    } else if (f->type == FX_HOLE) {
         int m = 10 + 2 * t - lod * 4, j;
         float fa = fminf2(1.0f, fminf2(f->t / 0.3f, (f->dur - f->t) / 0.4f));
         unsigned sw = (f->spell == SP_CYCLONE) ? RGB(220, 240, 255) : RGB(190, 110, 255);
         if (m < 5) m = 5;
-        if (f->spell != SP_CYCLONE) { dot(f->x, f->y, r * 0.32f, RGBA(2, 0, 8, (int)(240.0f * fa))); halo(f->x, f->y, r * 0.9f, col, (int)(80.0f * fa)); }
+        if (f->spell != SP_CYCLONE) dot(f->x, f->y, r * 0.3f, RGBA(10, 0, 20, (int)(230.0f * fa)));
         for (j = 0; j < m; j++) {
             float u = ((float)j + (float)(frame & 31u) / 32.0f) / (float)m, rad = r * (0.25f + 0.75f * u);
             int a = ((int)(u * 40.0f) + (int)(frame >> 2)) & (RN - 1);
-            bead(f->x + ctab[a] * rad, f->y + stab[a] * rad * YSQ, 1.5f + (1.0f - u) * 2.5f, with_alpha(sw, (int)(200.0f * fa)));
+            dot(f->x + ctab[a] * rad, f->y + stab[a] * rad, 1.5f + (1.0f - u) * 2.5f, with_alpha(sw, (int)(190.0f * fa)));
         }
-        ring_s(f->x, f->y, r * 0.5f, with_alpha(col, (int)(130.0f * fa)), 1.5f);
-        if (t >= 1) rune(f->x, f->y, r, col, (int)(100.0f * fa), (float)frame * 0.03f, 1 | (t >= 2 ? 8 : 0) | (t >= 3 ? 4 : 0));
-    } break;
-    case FX_GRAV: {
-        int q, j;
-        dot(f->x, f->y, r * (0.14f + 0.2f * k0), RGBA(2, 0, 8, 240));
-        halo(f->x, f->y, r * 0.8f, col, (int)(30.0f + 50.0f * k0));
-        for (q = 0; q < 3; q++) {                                   /* rings falling inwards: the field tightening */
-            float ph = fmodf(k0 * 2.4f + (float)q / 3.0f, 1.0f), rr_ = r * 1.1f * (1.0f - ph);
-            ring_s(f->x, f->y, rr_, with_alpha(col, (int)(90.0f * ph)), 1.5f);
-        }
-        for (j = 0; j < 12 - lod * 4; j++) {                        /* debris spiralling in */
-            float u = fmodf((float)j / 12.0f + f->t * 0.9f, 1.0f), rad = r * 1.3f * (1.0f - u), ang = u * 9.0f + (float)j * 0.9f;
-            adot(f->x + cosf(ang) * rad, f->y + sinf(ang) * rad * YSQ, 1.6f, with_alpha(lighten(col, 60), (int)(220.0f * u)));
-        }
-        rune(f->x, f->y, r, col, 70 + 14 * t, -f->t * 3.0f, 1 | 8 | (t >= 2 ? 4 : 0));
-    } break;
-    case FX_RITE: {
-        dot(f->x, f->y, r, RGBA(60, 0, 8, (int)(70.0f * k0)));
-        rune(f->x, f->y, r * (0.92f + 0.08f * sinf(f->t * 14.0f)), col, 70 + (int)(170.0f * k0), f->t * 2.5f, 1 | 2 | 8 | (t >= 2 ? 4 : 0));
-        halo(f->x, f->y, r * (0.5f + 0.7f * k0), RGB(230, 20, 40), (int)(60.0f + 110.0f * k0));
-        if (t >= 3) rune(f->x, f->y, r * 1.35f, col, 80, -f->t * 2.0f, 1 | 4);
-    } break;
-    case FX_GRASP:
-        dot(f->x, f->y, r, RGBA(4, 0, 10, (int)(150.0f * k0)));
-        rune(f->x, f->y, r, col, 70 + (int)(110.0f * k0), f->t * 3.0f, 1 | (t >= 2 ? 4 : 0));
-        halo(f->x, f->y, r * 1.2f, col, (int)(40.0f + 60.0f * k0));
-        break;
-    default: break;
+        ring_s(f->x, f->y, r * 0.5f, with_alpha(col, (int)(120.0f * fa)), 1.5f);
+        if (t >= 2) ring_s(f->x, f->y, r, with_alpha(col, (int)(90.0f * fa)), 1.5f);
     }
 }
 
-static void draw_top_fx(const Fx *f) {                  /* above everything: solid parts first, then light */
+static void draw_top_fx(const Fx *f) {                  /* drawn above everything */
     int t = f->tier, k;
-    float k0 = fclamp01(f->t / f->dur), tf = (float)t;
+    float k0 = f->t / f->dur;
     unsigned col = f->col;
     switch (f->type) {
     case FX_NOVA: {
         float rad = f->r * fminf2(k0, 1.0f), fade = 1.0f - k0 * 0.5f;
-        if (f->spell == SP_DAWN) {                                  /* a wave of holy light */
-            float fd = 1.0f - k0 * 0.7f;
-            halo(f->x, f->y, rad * 1.1f + 8.0f, WHITE, (int)(110.0f * fd));
-            ring_s(f->x, f->y, rad, RGBA(255, 250, 220, (int)(240.0f * fd)), 3.0f);
-            ring_s(f->x, f->y, rad * 0.86f, with_alpha(col, (int)(180.0f * fd)), 2.0f);
-            rune(f->x, f->y, rad * 0.9f, WHITE, (int)(190.0f * fd), k0 * 5.0f, 1 | 2 | 4 | (t >= 2 ? 8 : 0));
-            for (k = 0; k < 16; k++) {
-                float a = (float)k * 0.3927f + k0 * 1.2f;
-                glow_line(f->x + cosf(a) * rad * 0.35f, f->y + sinf(a) * rad * 0.35f, f->x + cosf(a) * rad * 1.05f, f->y + sinf(a) * rad * 1.05f, 3.5f, col, (int)(70.0f * fd));
-            }
-            spark(f->x, f->y, 70.0f * (1.0f - k0) + 20.0f, WHITE);
+        if (f->spell == SP_ECLIPSE) {                           /* black sun with a burning corona */
+            dot(f->x, f->y, rad, RGBA(0, 0, 0, (int)(215.0f * fade)));
+            halo(f->x, f->y, rad * 1.25f, col, (int)(150.0f * fade));
+            ring_s(f->x, f->y, rad, RGBA(255, 230, 160, (int)(240.0f * fade)), 3.0f);
+            ring_s(f->x, f->y, rad * 1.1f, with_alpha(col, (int)(180.0f * fade)), 2.0f + (float)t);
+            if (t >= 2) for (k = 0; k < RN; k += 3) wspr(SPR_SPARK, f->x + ctab[k] * rad * 1.15f, f->y + stab[k] * rad * 1.15f, 14, 14, RGBA(255, 220, 150, (int)(200.0f * fade)), 0);
             break;
         }
-        halo(f->x, f->y, rad * 1.05f + 4.0f, col, (int)((22.0f + 8.0f * tf) * fade));
-        ring_s(f->x, f->y, rad, with_alpha(col, (int)(235.0f * fade)), 2.0f + 0.7f * tf);
-        if (t >= 1) ring_s(f->x, f->y, rad * 0.88f, with_alpha(lighten(col, 50), (int)(170.0f * fade)), 1.5f);
-        if (t >= 2) rune(f->x, f->y, rad * 0.97f, col, (int)(150.0f * fade), k0 * 4.0f, 1 | 4);
-        if (t >= 3) { ring_s(f->x, f->y, rad * 1.08f, RGBA(255, 255, 255, (int)(150.0f * fade)), 1.5f); rune(f->x, f->y, rad * 0.8f, lighten(col, 60), (int)(130.0f * fade), -k0 * 3.0f, 2 | 8); }
-        if (t >= 4) for (k = 0; k < RN; k += 4) spark(f->x + ctab[k] * rad * 1.2f, f->y + stab[k] * rad * 1.2f * YSQ, 12, WHITE);
+        halo(f->x, f->y, rad * 1.1f, col, (int)(70.0f * fade));
+        dot(f->x, f->y, rad, with_alpha(col, (int)((20.0f + 6.0f * (float)t) * fade)));
+        ring_s(f->x, f->y, rad, with_alpha(col, (int)(240.0f * fade)), 2.0f + 0.7f * (float)t);
+        if (t >= 1) ring_s(f->x, f->y, rad * 0.9f, with_alpha(lighten(col, 50), (int)(150.0f * fade)), 1.5f);
+        if (t >= 2) ring_s(f->x, f->y, rad * 0.8f, with_alpha(lighten(col, 40), (int)(170.0f * fade)), 1.5f + 0.5f * (float)t);
+        if (t >= 3) ring_s(f->x, f->y, rad * 1.08f, RGBA(255, 255, 255, (int)(140.0f * fade)), 1.5f);
+        if (t >= 4) for (k = 0; k < RN; k += 4) wspr(SPR_SPARK, f->x + ctab[k] * rad * 1.2f, f->y + stab[k] * rad * 1.2f, 12, 12, WHITE, 0);
+        if (f->spell == SP_BLOODRITE) for (k = 0; k < RN; k += 2) dot(f->x + ctab[k] * rad * 0.9f, f->y + stab[k] * rad * 0.9f + k * 0.3f * k0, 2.0f, RGBA(255, 40, 60, (int)(200.0f * fade)));
     } break;
     case FX_EXPL: {
         float fade = 1.0f - k0, rr_ = f->r * (0.55f + 0.45f * k0);
         if (fade < 0) fade = 0;
-        if (f->var) {                                               /* dark burst: a black sphere ringed with light */
-            dot(f->x, f->y, rr_ * 0.9f, RGBA(4, 0, 10, (int)(235.0f * fade)));
-            halo(f->x, f->y, rr_ * 1.6f, col, (int)(100.0f * fade));
-            ring_s(f->x, f->y, f->r * (0.3f + 0.9f * k0), with_alpha(lighten(col, 70), (int)(220.0f * fade)), 2.0f);
-            if (t >= 2) rune(f->x, f->y, f->r * (0.5f + 0.6f * k0), col, (int)(170.0f * fade), k0 * 6.0f, 1 | 8);
-            if (t >= 3) for (k = 0; k < 6; k++) { int a = k * (RN / 6); spark(f->x + ctab[a] * f->r * (0.4f + k0), f->y + stab[a] * f->r * (0.4f + k0), 12, lighten(col, 90)); }
-            break;
-        }
-        halo(f->x, f->y, rr_ * 1.9f, col, (int)(120.0f * fade));
-        adot(f->x, f->y, rr_ * 0.9f, with_alpha(col, (int)(55.0f * fade)));
-        adot(f->x, f->y, rr_ * 0.45f, RGBA(255, 215, 120, (int)(130.0f * fade)));
-        if (t >= 1) ring_s(f->x, f->y, f->r * (0.4f + 0.8f * k0), RGBA(255, 255, 255, (int)(160.0f * fade)), 1.5f);
-        if (t >= 2) rune(f->x, f->y, f->r * (0.5f + 0.5f * k0), col, (int)(140.0f * fade), k0 * 5.0f, 1 | 2);
+        halo(f->x, f->y, rr_ * 1.6f, col, (int)(150.0f * fade));
+        dot(f->x, f->y, rr_, with_alpha(col, (int)(120.0f * fade)));
+        dot(f->x, f->y, rr_ * 0.6f, RGBA(255, 230, 140, (int)(200.0f * fade)));
+        if (t >= 1) ring_s(f->x, f->y, f->r * (0.4f + 0.8f * k0), RGBA(255, 255, 255, (int)(150.0f * fade)), 1.5f);
         if (t >= 3) for (k = 0; k < 8; k++) {
             int a = k * (RN / 8);
             float d = f->r * (0.5f + 1.0f * k0);
-            spark(f->x + ctab[a] * d, f->y + stab[a] * d, 11.0f + tf, RGBA(255, 210, 90, (int)(240.0f * fade)));
+            wspr(SPR_SPARK, f->x + ctab[a] * d, f->y + stab[a] * d, 10.0f + (float)t, 10.0f + (float)t, RGBA(255, 210, 90, (int)(230.0f * fade)), 0);
         }
     } break;
-    case FX_REVIVE: ring_s(f->x, f->y, f->r * k0, RGBA(255, 200, 80, 230), 3.0f); halo(f->x, f->y, f->r * k0, RGB(255, 200, 80), 80); rune(f->x, f->y, f->r * k0, RGB(255, 210, 120), 170, k0 * 8.0f, 15); break;
-    case FX_BOLT: {
-        float px[5], py[5], w = 1.3f + 0.4f * tf, fl = (frame & 2) ? 1.0f : 0.75f;
-        unsigned h = (unsigned)f->id * 2654435761u;
-        int seg;
-        for (seg = 0; seg < 5; seg++) { py[seg] = f->y - 96.0f + (float)seg * 24.0f; px[seg] = f->x + (seg == 4 ? 0.0f : ((float)((h >> (seg * 4)) & 15u) - 7.0f) * 1.1f); }
-        for (seg = 0; seg < 4; seg++) {
-            core_line(px[seg], py[seg], px[seg + 1], py[seg + 1], w, WHITE);
-            glow_line(px[seg], py[seg], px[seg + 1], py[seg + 1], 3.0f + tf, col, (int)(150.0f * fl));
+    case FX_REVIVE: ring_s(f->x, f->y, f->r * k0, RGBA(255, 200, 80, 230), 3.0f); halo(f->x, f->y, f->r * k0, RGB(255, 200, 80), 60); break;
+    case FX_BOLT: {                                     /* big forking lightning: more forks and glow as it levels */
+        int seg, nseg = 8, fk;
+        float w = 2.0f + 1.2f * (float)t, topy = f->y - 135.0f, px = f->x + (float)((int)(thash(f->id, 99, 1) & 15) - 8) * 1.5f, py = topy;
+        for (seg = 0; seg < nseg; seg++) {
+            float nx = (seg == nseg - 1) ? f->x : f->x + (float)((int)(thash(f->id, seg, 5) & 15) - 7) * (1.6f + 0.25f * (float)t);
+            float ny = topy + (f->y - topy) * (float)(seg + 1) / (float)nseg, x0 = px < nx ? px : nx, ww = (px < nx ? nx - px : px - nx) + w;
+            wrect(x0 - w - 1, py, ww + 2 * w + 2, ny - py + 1, RGBA(255, 255, 255, 40 + 14 * t));       /* wide glow */
+            wrect(x0 - w * 0.5f, py, ww + w, ny - py + 1, with_alpha(col, 200));
+            wrect(x0, py, ww, ny - py + 1, WHITE);
+            if (t >= 1 && (seg == 2 || seg == 4 || (t >= 3 && (seg == 3 || seg == 5)))) {                 /* forks */
+                float sgn = (seg & 1) ? 1.0f : -1.0f, fx0 = nx, fy0 = ny;
+                for (fk = 0; fk < 3 + t; fk++) {
+                    float fx1 = fx0 + sgn * (5.0f + (float)(thash(f->id, seg * 7 + fk, 9) & 5)), fy1 = fy0 + 7.0f;
+                    wrect(fx0 < fx1 ? fx0 : fx1, fy0, (fx0 < fx1 ? fx1 - fx0 : fx0 - fx1) + 2, 8, fk < 2 ? WHITE : with_alpha(col, 220));
+                    fx0 = fx1; fy0 = fy1;
+                }
+            }
+            px = nx; py = ny;
         }
-        if (t >= 3) {
-            core_line(px[1], py[1], px[1] + 22, py[1] + 26, 1.0f, WHITE); glow_line(px[1], py[1], px[1] + 22, py[1] + 26, 2.0f, col, 110);
-            core_line(px[2], py[2], px[2] - 20, py[2] + 22, 1.0f, WHITE); glow_line(px[2], py[2], px[2] - 20, py[2] + 22, 2.0f, col, 110);
-        }
-        halo(f->x, f->y, 18.0f + 7.0f * tf, col, (int)(210.0f * fl));
-        adot(f->x, f->y, 3.0f + 1.4f * tf, WHITE);
-        if (t >= 2) ring_s(f->x, f->y, 8.0f + 28.0f * k0, with_alpha(col, 190), 1.5f);
-        if (t >= 3) rune(f->x, f->y, 28.0f, col, 120, f->t * 10.0f, 1 | 2);
-        if (t >= 4) { halo(f->x, f->y - 40.0f, 46.0f, col, 70); spark(f->x, f->y, 60.0f, WHITE); }
+        halo(f->x, f->y, 16.0f + 7.0f * (float)t, col, 210);
+        dot(f->x, f->y, 5.0f + 2.0f * (float)t, with_alpha(WHITE, 220));
+        halo(f->x, topy + 30.0f, 22.0f + 6.0f * (float)t, col, 90);
+        if (t >= 2) for (k = 0; k < 4 + t; k++) wspr(SPR_SPARK, f->x + (float)((int)(thash(f->id, k, 3) & 31) - 15), f->y - (float)(thash(f->id, k, 4) & 15), 8, 8, WHITE, 0);
+        if (t >= 4) ring_s(f->x, f->y, 14.0f + 26.0f * k0, RGBA(255, 255, 220, 190), 1.5f);
+        if (t >= 3 && k0 < 0.4f) gfx_rect(0, 0, SCR_W, SCR_H, RGBA(255, 255, 255, 16 + 6 * t));       /* brief flash */
     } break;
     case FX_METEOR: {
-        float k1 = fclamp01(f->t / f->dur), rx = f->x + (1.0f - k1) * 90.0f, ry = f->y - (1.0f - k1) * 200.0f, sz = 4.0f + 1.2f * tf;
+        float k1 = fminf2(f->t / f->dur, 1.0f), rx = f->x + (1.0f - k1) * 90.0f, ry = f->y - (1.0f - k1) * 200.0f, sz = 4.0f + 1.2f * (float)t;
         if (f->spell == SP_CATACLYSM) sz *= 1.5f;
-        if (t >= 2) for (k = 1; k <= 2 + t; k++) dot(rx + 0.41f * 9.0f * (float)k, ry - 0.91f * 9.0f * (float)k, sz * (1.1f - 0.1f * (float)k > 0.3f ? 1.1f - 0.1f * (float)k : 0.3f), RGBA(40, 12, 6, 150));
+        for (k = 1; k <= 3 + t; k++) halo(rx + 0.41f * 8.0f * (float)k, ry - 0.91f * 8.0f * (float)k, sz * (2.2f - 0.2f * (float)k), RGB(255, 120, 30), 170 - 18 * k);
+        halo(rx, ry, sz * 3.0f, RGB(255, 80, 20), 140);
         dot(rx, ry, sz, RGB(255, 170, 60));
         dot(rx, ry, sz * 0.6f, RGB(255, 240, 180));
-        for (k = 1; k <= 4 + 2 * t; k++) halo(rx + 0.41f * 7.0f * (float)k, ry - 0.91f * 7.0f * (float)k, sz * (2.8f - 0.2f * (float)k > 0.8f ? 2.8f - 0.2f * (float)k : 0.8f), (k & 1) ? RGB(255, 120, 30) : RGB(255, 190, 70), 185 - 12 * k > 20 ? 185 - 12 * k : 20);
-        halo(rx, ry, sz * 4.5f, RGB(255, 80, 20), 170);
-        adot(rx, ry, sz * 0.7f, WHITE);
-        if (t >= 3) spark(rx, ry, sz * 7.0f, RGB(255, 230, 160));
-        if (t >= 4) halo(rx, ry, sz * 11.0f, RGB(255, 100, 30), 55);
     } break;
-    case FX_SPIKEOUT: {
+    case FX_SPIKEOUT: if (f->spell == SP_TENDRILS) {            /* nightmare tendrils: curling dark vines with a violet rim */
+        int b, j, N = 4 + t;
+        float h = (f->r * 2.2f + 6.0f * (float)t) * fminf2(k0 * 4.0f, 1.0f);
+        for (b = 0; b < N; b++) {
+            float bx = f->x + (b ? ctab[(b * 13) & (RN - 1)] * f->r * 0.8f : 0.0f), by = f->y + (b ? stab[(b * 13) & (RN - 1)] * f->r * 0.5f : 0.0f);
+            for (j = 0; j < 7; j++) {
+                float u = (float)j / 6.0f, x = bx + sinf(u * 3.0f + (float)b + (float)frame * 0.15f) * 5.0f * u, y = by - u * h;
+                dot(x, y, 3.4f - 2.2f * u, RGBA(150, 70, 230, 200));
+                dot(x, y, 2.4f - 1.8f * u, RGBA(10, 4, 18, 255));
+            }
+            halo(bx, by - h, 10, col, 140);
+        }
+        break;
+    } else {
         int N = 5 + t, b;
-        float hmax = (f->r * 1.1f + 4.0f * tf) * fminf2(k0 * 5.0f, 1.0f), sc = 1.0f + 0.15f * tf, fade = 1.0f - k0 * 0.6f;
+        float hmax = (f->r * 1.1f + 4.0f * (float)t) * fminf2(k0 * 5.0f, 1.0f), sc = 1.0f + 0.15f * (float)t;
         unsigned c2 = lighten(col, 20 + 10 * t);
         for (b = 0; b < N; b++) {
             float x = f->x + (b ? ctab[(b * 11) & (RN - 1)] * f->r * 0.7f : 0.0f), y = f->y + (b ? stab[(b * 11) & (RN - 1)] * f->r * 0.7f : 0.0f);
             wrect(x - 4 * sc, y - hmax * 0.35f, 8 * sc, hmax * 0.35f, c2);
             wrect(x - 3 * sc, y - hmax * 0.70f, 6 * sc, hmax * 0.35f, c2);
             wrect(x - 1.5f * sc, y - hmax, 3 * sc, hmax * 0.30f, lighten(col, 90));
-            halo(x, y - hmax * 0.6f, 10.0f * sc, col, (int)(110.0f * fade));
-            if (t >= 2) spark(x, y - hmax, 10.0f * sc, WHITE);
         }
-        if (t >= 3) rune(f->x, f->y, f->r * 1.1f, col, (int)(150.0f * fade), k0 * 4.0f, 1 | 2);
     } break;
     case FX_BEAM: {
         float dx = f->x2 - f->x, dy = f->y2 - f->y, len = sqrtf(dx * dx + dy * dy) + 0.01f, ux = dx / len, uy = dy / len;
         float w = f->r * (1.0f - 0.7f * k0), stp = w * 1.5f;
         int n, j, elec = (f->spell == SP_CHAIN || f->spell == SP_LIGHTNING || f->spell == SP_THUNDER || f->spell == SP_SIPHON);
         if (stp < 6.0f * (float)(1 + lod)) stp = 6.0f * (float)(1 + lod);
-        if (stp < len / 24.0f) stp = len / 24.0f;
         n = (int)(len / stp);
         for (j = 0; j <= n; j++) {
             float jit = elec ? (((j & 1) ? 1.0f : -1.0f) * (j == 0 || j == n ? 0.0f : 2.5f)) : 0.0f;
             float px = f->x + ux * stp * (float)j - uy * jit, py = f->y + uy * stp * (float)j + ux * jit;
-            dot(px, py, w * 0.6f, WHITE);
-            halo(px, py, w * 3.2f + 3.0f, col, 120 + 10 * t);
-            adot(px, py, w * 0.8f, with_alpha(col, 200));
+            if (t >= 1) halo(px, py, w * 2.0f + 2.0f, col, 60);
+            dot(px, py, w, with_alpha(col, 215));
+            dot(px, py, w * 0.5f, WHITE);
         }
-        halo(f->x, f->y, w * 3.5f + 6.0f, col, 140);
-        if (t >= 2) halo(f->x2, f->y2, w * 4.0f, col, 150);
-        if (t >= 3) { spark(f->x2, f->y2, w * 9.0f, WHITE); rune(f->x, f->y, 16.0f + w * 2.0f, col, 130, (float)frame * 0.2f, 1 | 2); }
+        if (t >= 3) halo(f->x2, f->y2, w * 3.0f, col, 140);
     } break;
-    case FX_GRAV:
-        if (f->spell == SP_BLADEVORTEX) {                           /* swords spiral into the well */
-            int nsw = 6 + t, q;
-            for (q = 0; q < nsw; q++) {
-                float a = f->t * 5.5f + 6.2832f * (float)q / (float)nsw, rad = f->r * (1.15f - 0.95f * k0), tx = f->x + cosf(a) * rad, ty = f->y + sinf(a) * rad * YSQ;
-                int d = dir8(-sinf(a), cosf(a));
-                wspr(SPR_SWORD + d, tx, ty, 28, 28, lighten(col, 40), 0);
-                aspr(SPR_SWORD + d, tx, ty, 28, 28, with_alpha(col, 80), 0);
-                halo(tx, ty, 10, col, 70);
-            }
+    case FX_FALL: {                                     /* spear of light / phantom sword plunging from the sky */
+        float k = fminf2(f->t / f->dur, 1.0f), fy = f->y - (1.0f - k) * 150.0f;
+        halo(f->x, fy, 20.0f + 4.0f * (float)t, col, 160);
+        for (k = 1; k <= 4; k++) halo(f->x, fy - k * 9.0f, 14.0f - k, col, 100);
+        wspr(f->spell == SP_SWORDRAIN ? SPR_DIR + 24 + 2 : SPR_DIR + 2, f->x, fy, 40.0f + 3.0f * (float)t, 40.0f + 3.0f * (float)t, lighten(col, 40), 0);
+    } break;
+    case FX_FALLOUT: {                                  /* impact column */
+        float fade = 1.0f - k0, w = (7.0f + 2.0f * (float)t) * fade + 2.0f;
+        wrect(f->x - w * 1.6f, f->y - 180.0f, w * 3.2f, 180.0f, with_alpha(col, (int)(60.0f * fade)));
+        wrect(f->x - w * 0.5f, f->y - 180.0f, w, 180.0f, with_alpha(lighten(col, 60), (int)(200.0f * fade)));
+        wrect(f->x - w * 0.2f, f->y - 180.0f, w * 0.4f + 1, 180.0f, with_alpha(WHITE, (int)(255.0f * fade)));
+        halo(f->x, f->y, f->r * 2.2f, col, (int)(200.0f * fade));
+        ring_s(f->x, f->y, f->r * (0.6f + k0), with_alpha(WHITE, (int)(200.0f * fade)), 1.5f);
+        if (f->spell == SP_SWORDRAIN) wspr(SPR_DIR + 24 + 2, f->x, f->y - 14.0f, 34, 34, with_alpha(lighten(col, 30), (int)(255.0f * fade)), 0);
+        if (t >= 2) for (k = 0; k < 6; k++) wspr(SPR_SPARK, f->x + ctab[k * 10] * f->r * (0.8f + k0), f->y + stab[k * 10] * f->r * 0.6f * (0.8f + k0), 10, 10, with_alpha(WHITE, (int)(220.0f * fade)), 0);
+    } break;
+    case FX_SOLAR: {                                    /* a small drifting sun */
+        float pulse = 1.0f + 0.08f * sinf((float)frame * 0.2f);
+        halo(f->x, f->y, f->r * 2.3f * pulse, col, 110);
+        dot(f->x, f->y, f->r * 0.8f * pulse, RGB(255, 190, 80));
+        dot(f->x, f->y, f->r * 0.55f * pulse, RGB(255, 245, 200));
+        for (k = 0; k < 10; k++) { int a = (k * 6 + (int)(frame >> 1)) & (RN - 1); wspr(SPR_SPARK, f->x + ctab[a] * f->r * 1.25f, f->y + stab[a] * f->r * 1.25f, 12 + t * 2, 12 + t * 2, RGBA(255, 220, 140, 220), 0); }
+        if (t >= 2) ring_s(f->x, f->y, f->r * 1.3f, RGBA(255, 220, 140, 160), 1.5f);
+    } break;
+    case FX_REAP: {                                     /* scythes sweeping in a circle, with fading afterimages */
+        int b, n = f->n > 0 ? f->n : 1, j;
+        float prog = fminf2(f->t / f->dur, 1.0f), sect = 6.2832f / (float)n;
+        for (b = 0; b < n; b++) for (j = 0; j < 4; j++) {
+            float a = f->x2 + (float)b * sect + (prog - 0.04f * (float)j) * sect * (n > 1 ? 1.0f : 1.0f);
+            float px = P.x + cosf(a) * f->r * 0.78f, py = P.y + sinf(a) * f->r * 0.78f, sz = 40.0f + 4.0f * (float)t;
+            if (j == 0) halo(px, py, sz * 0.8f, col, 130);
+            wspr(SPR_DIR + 16 + dir8(-(py - P.y), px - P.x), px, py, sz, sz, with_alpha(lighten(col, 40 - 10 * j), 255 - 60 * j), 0);
         }
-        break;
-    case FX_LSPEAR: {
-        float k1 = fclamp01(f->t / f->dur), hy = f->y - (1.0f - k1) * 230.0f, w = 2.6f + 0.5f * tf;
-        int dark = f->var;
-        unsigned c2 = f->spell == SP_TWILIGHT ? (dark ? RGB(150, 70, 230) : RGB(255, 238, 170)) : col;
-        spear(f->x, hy, 0.0f, 1.0f, 58.0f + 8.0f * tf, w, dark, c2, t);
-        if (t >= 2) { spear(f->x - 10.0f, hy - 16.0f, 0.0f, 1.0f, 40.0f, w * 0.7f, dark, c2, 1); spear(f->x + 10.0f, hy - 10.0f, 0.0f, 1.0f, 40.0f, w * 0.7f, dark, c2, 1); }
-        if (t >= 1 && !dark) glow_line(f->x, hy, f->x, hy - 130.0f, 3.0f, c2, 45);
-        ring_s(f->x, f->y, f->r * (1.5f - 0.5f * k1), with_alpha(c2, (int)(80.0f + 150.0f * k1)), 1.5f);
-        if (t >= 3) rune(f->x, f->y, f->r * 1.4f, c2, 120, f->t * 8.0f, 1 | 2);
+        ring_s(P.x, P.y, f->r * 0.78f, with_alpha(col, 70), 1.5f);
     } break;
-    case FX_TENDRIL: {
-        float dx = f->x2 - f->x, dy = f->y2 - f->y, len = sqrtf(dx * dx + dy * dy) + 0.01f, ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
-        float amp = 7.0f * (1.0f - k0), w = (2.6f + 0.35f * tf) * (1.0f - 0.5f * k0), ph = (float)f->var * 0.3f + f->t * 18.0f, reach = fclamp01(k0 * 3.5f);
-        int n = (int)(len / 2.2f), j;
-        if (n < 4) n = 4; if (n > 56) n = 56;
-        for (j = 0; j <= n; j++) {
-            float u = (float)j / (float)n * reach, off = sinf(u * 9.0f + ph) * amp * sinf(u * 3.14159f), px = f->x + dx * u + nx * off, py = f->y + dy * u + ny * off, ww = w * (1.0f - 0.55f * u);
-            dot(px, py, ww * 1.1f, RGB(120, 4, 20));
-            if ((j & 1) == 0) halo(px, py, ww * 2.6f, col, 110);
-            if (j == n) { spark(px, py, 12.0f + 2.0f * tf, lighten(col, 100)); adot(px, py, ww * 0.8f, RGB(255, 200, 200)); }
-        }
-        if (t >= 3) halo(f->x, f->y, 20.0f, col, 100);
-    } break;
-    case FX_RITEOUT: {
-        int N = 5 + t, b;
-        float hh = f->r * 1.8f * sinf(3.1416f * k0) + 2.0f, fade = 1.0f - k0 * 0.5f;
-        for (b = 0; b < N; b++) {
-            float ang = (float)b * (6.2832f / (float)N), rad = b ? f->r * 0.7f : 0.0f, x = f->x + cosf(ang) * rad, y = f->y + sinf(ang) * rad * YSQ, h2 = b ? hh * 0.7f : hh * 1.3f;
-            core_line(x, y, x, y - h2, 2.4f + (b ? 0.0f : 1.2f), RGB(170, 8, 28));
-            glow_line(x, y, x, y - h2, 3.4f, col, (int)(120.0f * fade));
-            halo(x, y - h2, 9.0f, lighten(col, 60), (int)(190.0f * fade));
-        }
-        if (t >= 2) rune(f->x, f->y, f->r, col, (int)(170.0f * fade), k0 * 6.0f, 1 | 2 | 4);
-        if (t >= 3) spark(f->x, f->y - hh * 1.3f, 30.0f, WHITE);
-    } break;
-    case FX_SLASH: {
-        float a0 = atan2f(f->y2, f->x2), pr = fclamp01(f->t / (f->dur * 0.55f)), head = a0 - 1.05f + 2.1f * pr, R = f->r;
-        float fade = 1.0f - fclamp01((f->t - f->dur * 0.55f) / (f->dur * 0.45f)), hx = f->x + cosf(head) * R * 0.86f, hy = f->y + sinf(head) * R * 0.86f * YSQ;
-        int n = 11 + t - lod * 3, j, d;
-        for (j = 0; j < n; j++) {                                   /* the crescent: bright at the blade, fading behind */
-            float u = (float)j / (float)n, ang = head - u * 1.25f, rad = R * (0.74f + 0.22f * (1.0f - u)), px, py, w = (5.0f + tf) * (1.0f - u * 0.85f);
-            if (ang < a0 - 1.1f) break;
-            px = f->x + cosf(ang) * rad; py = f->y + sinf(ang) * rad * YSQ;
-            dot(px, py, w * 0.55f, RGBA(230, 238, 255, (int)(210.0f * (1.0f - u) * fade)));
-            halo(px, py, w * 2.6f, col, (int)(190.0f * (1.0f - u) * fade));
-        }
-        core_line(f->x, f->y - 4.0f, hx, hy, 1.0f, RGBA(120, 90, 70, (int)(200.0f * fade)));
-        d = dir8(-sinf(head), cosf(head));
-        wspr(SPR_DIR + 16 + d, hx, hy, 46.0f + 5.0f * tf, 46.0f + 5.0f * tf, with_alpha(lighten(col, 40), (int)(255.0f * fade)), 0);
-        aspr(SPR_DIR + 16 + d, hx, hy, 46.0f + 5.0f * tf, 46.0f + 5.0f * tf, with_alpha(col, (int)(170.0f * fade)), 0);
-        halo(hx, hy, 20.0f + 3.0f * tf, col, (int)(170.0f * fade));
-        if (t >= 2) spark(hx, hy, 18.0f, WHITE);
-        if (t >= 3) { float h2 = head - 0.5f; halo(f->x + cosf(h2) * R * 0.9f, f->y + sinf(h2) * R * 0.9f * YSQ, 18.0f, col, (int)(80.0f * fade)); }
-        if (t >= 4) rune(f->x, f->y + 4.0f, R * 0.9f, col, (int)(100.0f * fade), -f->t * 5.0f, 1 | 4);
-    } break;
-    case FX_GRASP: {
-        float g = fclamp01((k0 - 0.35f) / 0.65f);
-        if (g > 0) claws(f->x, f->y, f->r, g, 0.0f, f->col, t);
-    } break;
-    case FX_GRASPOUT: {
-        float fade = 1.0f - fclamp01((k0 - 0.6f) / 0.4f);
-        if (fade > 0.05f) claws(f->x, f->y, f->r, 1.0f, k0, f->col, t);
-        halo(f->x, f->y, f->r * (1.2f - 0.5f * k0), f->col, (int)(130.0f * fade));
+    case FX_PULL: {                                     /* a dark ring collapsing into the mage */
+        float rad = f->r * (1.0f - fminf2(k0, 1.0f)), fade = 0.4f + 0.6f * k0;
+        dot(P.x, P.y, rad * 0.35f, RGBA(0, 0, 0, 170));
+        ring_s(P.x, P.y, rad, with_alpha(col, (int)(230.0f * fade)), 2.5f);
+        ring_s(P.x, P.y, rad * 0.7f, with_alpha(lighten(col, 50), (int)(150.0f * fade)), 1.5f);
+        halo(P.x, P.y, rad * 0.8f + 10.0f, col, 80);
+        for (k = 0; k < 12; k++) { float a = (float)k * 0.5236f + (float)frame * 0.05f; dot(P.x + cosf(a) * rad * 1.15f, P.y + sinf(a) * rad * 1.15f, 2.0f, with_alpha(WHITE, 190)); }
     } break;
     default: break;
     }
 }
 
 
-/* ---- the playfield: tiled ground with patches, props, ambient light, the mage's lamp ---- */
+/* ---- the playfield: tiled ground with patches, props, ambient particles, vignette ---- */
 static unsigned thash(int x, int y, int s) {
     unsigned h = (unsigned)x * 374761393u + (unsigned)y * 668265263u + (unsigned)s * 2246822519u;
     h = (h ^ (h >> 13)) * 1274126177u; return h ^ (h >> 16);
 }
-#define GROUND_TINT RGB(150, 152, 168)             /* the world itself is dim: only light makes it visible */
 static void draw_ground(void) {
     int cx = (int)floorf(camx), cy = (int)floorf(camy), tx0 = (int)floorf((float)(cx - SCR_W / 2) / 32.0f), ty0 = (int)floorf((float)(cy - SCR_H / 2) / 32.0f), tx, ty;
     int st = sel_stage;
-    if (!SOLID) return;
     for (ty = ty0; ty <= ty0 + 9; ty++)
         for (tx = tx0; tx <= tx0 + 15; tx++) {
             unsigned h = thash(tx, ty, st), hp = thash(tx >> 2, ty >> 2, st + 90);
             int v, r = (int)(h & 15);
             if ((hp % 7u) == 0 && ((h >> 5) % 5u) != 0) v = 4;                 /* a patch of the alternate ground */
             else v = r < 9 ? 0 : (r < 11 ? 1 : (r < 13 ? 2 : 3));
-            spr(SPR_TILE + st * 5 + v, (float)(tx * 32 - cx + SCR_W / 2), (float)(ty * 32 - cy + SCR_H / 2), 32, 32, GROUND_TINT, 0);
+            spr(SPR_TILE + st * 5 + v, (float)(tx * 32 - cx + SCR_W / 2), (float)(ty * 32 - cy + SCR_H / 2), 32, 32, WHITE, 0);
         }
 }
 static void draw_props(void) {
     int cx = (int)floorf(camx), cy = (int)floorf(camy), px0 = (int)floorf((float)(cx - SCR_W / 2 - 32) / 64.0f), py0 = (int)floorf((float)(cy - SCR_H / 2 - 16) / 64.0f), px, py;
     int st = sel_stage;
-    if (!SOLID) return;
     for (py = py0; py <= py0 + 6; py++)
         for (px = px0; px <= px0 + 9; px++) {
             unsigned h = thash(px, py, st + 300);
@@ -2467,85 +2223,53 @@ static void draw_props(void) {
             sx = wx - (float)cx + SCR_W / 2; sy = wy - (float)cy + SCR_H / 2;
             f = (int)(((frame >> 5) + (h >> 4)) & 1u);
             if (sx < -40 || sx > SCR_W + 40 || sy < -10 || sy > SCR_H + 70) continue;
-            spr(SPR_SHADOW, sx - 18, sy - 8, 36, 14, RGBA(0, 0, 0, 110), 0);
-            spr(SPR_PROP + (st * 5 + k) * 2 + f, sx - 16, sy - 60, 32, 64, GROUND_TINT, 0);
+            spr(SPR_SHADOW, sx - 18, sy - 8, 36, 14, RGBA(0, 0, 0, 80), 0);
+            spr(SPR_PROP + (st * 5 + k) * 2 + f, sx - 16, sy - 60, 32, 64, WHITE, 0);
         }
 }
-static void draw_fog(void) {                            /* thin drifting mist, darkened later with everything else */
-    static const unsigned fogc[5] = {RGB(90, 120, 100), RGB(90, 90, 130), RGB(130, 80, 60), RGB(120, 150, 190), RGB(110, 40, 110)};
-    int i, nf = lod == 0 ? 5 : (lod == 1 ? 2 : 0);
-    float tm = (float)frame * 0.0167f;
-    if (!SOLID || safe_mode) return;
-    for (i = 0; i < nf; i++) {
-        float sz = 200.0f + (float)((i * 37) % 120), x = fmodf((float)(i * 190) + tm * (6.0f + (float)i * 2.0f) - camx * 0.35f, 760.0f) - 140.0f;
-        float y = fmodf((float)(i * 83) + tm * 2.5f - camy * 0.35f, 420.0f) - 80.0f;
-        if (x < -140.0f) x += 760.0f;
-        spr(SPR_GLOW, x - sz / 2, y - sz / 2, sz, sz * 0.7f, with_alpha(fogc[sel_stage], 26), 0);
-    }
-}
-static void draw_motes(void) {                          /* ghost wisps / dust / embers / ash / blood sparks: little lights in the dark */
+static void draw_motes(void) {                          /* ghost wisps / dust / embers / ash / blood sparks */
     static const struct { float vx, vy; unsigned col; } M[5] = {
-        {4, -3, RGB(120, 220, 160)}, {3, 2, RGB(150, 160, 255)}, {6, -26, RGB(255, 140, 50)}, {-9, 22, RGB(200, 225, 255)}, {5, -5, RGB(230, 60, 130)}
+        {4, -3, RGB(120, 200, 140)}, {3, 2, RGB(150, 160, 200)}, {6, -26, RGB(255, 140, 50)}, {-9, 22, RGB(200, 215, 235)}, {5, -5, RGB(200, 60, 110)}
     };
-    int i, n = lod == 0 ? 20 : (lod == 1 ? 8 : 0);
+    int i, n = lod == 0 ? 22 : (lod == 1 ? 10 : 0);
     float tm = (float)frame * 0.0167f;
     for (i = 0; i < n; i++) {
         float x = fmodf((float)((i * 97) % 480) + M[sel_stage].vx * tm - camx * 0.6f, 500.0f), y = fmodf((float)((i * 53) % 272) + M[sel_stage].vy * tm - camy * 0.6f, 300.0f);
-        float sz = 7.0f + (float)(i % 4) * 3.0f, a = 70.0f + 70.0f * sinf(tm * 2.0f + (float)i);
+        float sz = 6.0f + (float)(i % 4) * 2.0f, a = 70.0f + 70.0f * sinf(tm * 2.0f + (float)i);
         if (x < 0) x += 500.0f;
         if (y < 0) y += 300.0f;
-        halo(camx - SCR_W / 2 + x - 10, camy - SCR_H / 2 + y - 14, sz, M[sel_stage].col, (int)a);
+        spr(SPR_GLOW, x - 10 - sz / 2, y - 14 - sz / 2, sz, sz, with_alpha(M[sel_stage].col, (int)a), 0);
+    }
+}
+static void draw_atmosphere(void) {
+    static const unsigned tint[5] = {RGBA(0, 20, 10, 40), RGBA(20, 20, 70, 44), RGBA(120, 24, 0, 40), RGBA(40, 90, 170, 40), RGBA(80, 0, 90, 50)};
+    static const unsigned fogc[5] = {RGB(110, 140, 120), RGB(110, 110, 150), RGB(150, 100, 80), RGB(150, 180, 210), RGB(130, 60, 130)};
+    int i, nf = lod == 0 ? 7 : (lod == 1 ? 3 : 0);
+    float tm = (float)frame * 0.0167f;
+    for (i = 0; i < nf; i++) {                                     /* slow drifting fog banks */
+        float sz = 200.0f + (float)((i * 37) % 120), x = fmodf((float)(i * 190) + tm * (6.0f + (float)i * 2.0f) - camx * 0.35f, 760.0f) - 140.0f;
+        float y = fmodf((float)(i * 83) + tm * 2.5f - camy * 0.35f, 420.0f) - 80.0f;
+        if (x < -140.0f) x += 760.0f;
+        spr(SPR_GLOW, x - sz / 2, y - sz / 2, sz, sz * 0.7f, with_alpha(fogc[sel_stage], 34), 0);
+    }
+    gfx_rect(0, 0, SCR_W, SCR_H, tint[sel_stage]);
+    for (i = 0; i < 1; i++) {                                      /* vignette: the world closes in */
+        spr(SPR_VIG_T, 0, 0, SCR_W, 70, WHITE, 0);
+        spr(SPR_VIG_B, 0, SCR_H - 70, SCR_W, 70, WHITE, 0);
+        spr(SPR_VIG_L, 0, 0, 90, SCR_H, WHITE, 0);
+        spr(SPR_VIG_R, SCR_W - 90, 0, 90, SCR_H, WHITE, 0);
     }
 }
 
-/* The darkness: a smooth mask over the whole screen with a clear hole around the mage's lamp.
-   It is stretched wider than tall so the sides close in first and the corners go darkest. */
-static void draw_darkness(void) {
-    static const unsigned tint[5] = {RGB(2, 6, 4), RGB(4, 3, 12), RGB(12, 3, 2), RGB(2, 8, 18), RGB(8, 1, 12)};
-    float fl = 1.0f + 0.022f * sinf((float)frame * 0.23f) + 0.015f * sinf((float)frame * 0.71f + 2.0f) + 0.03f * (circ_pulse > 0 ? circ_pulse : 0.0f);
-    float b = light_boost > 0 ? (light_boost > 1 ? 1.0f : light_boost) : 0.0f;
-    float rx = 310.0f * fl * (1.0f + 0.9f * b), ry = 238.0f * fl * (1.0f + 0.9f * b);
-    float lx = lamp_x - camx + SCR_W / 2, ly = lamp_y - camy + SCR_H / 2;
-    int ca = 255 - (int)(150.0f * b), x0, x1, y0, y1;
-    unsigned col = (tint[sel_stage] & 0x00FFFFFFu) | ((unsigned)ca << 24), edge = (tint[sel_stage] & 0x00FFFFFFu) | ((unsigned)((ca * 230) / 255) << 24);
-    if (safe_mode) { gfx_rect(0, 0, SCR_W, SCR_H, RGBA(0, 0, 8, 110)); return; }
-    set_smooth(1);
-    spr(SPR_LIGHT, lx - rx, ly - ry, rx * 2.0f, ry * 2.0f, col, 0);
-    set_smooth(0);
-    x0 = (int)(lx - rx); x1 = (int)(lx + rx); y0 = (int)(ly - ry); y1 = (int)(ly + ry);
-    if (y0 > 0) gfx_rect(0, 0, SCR_W, y0, edge);
-    if (y1 < SCR_H) gfx_rect(0, y1 < 0 ? 0 : y1, SCR_W, SCR_H - (y1 < 0 ? 0 : y1), edge);
-    if (x0 > 0) gfx_rect(0, y0 < 0 ? 0 : y0, x0, SCR_H, edge);
-    if (x1 < SCR_W) gfx_rect(x1 < 0 ? 0 : x1, y0 < 0 ? 0 : y0, SCR_W - (x1 < 0 ? 0 : x1), SCR_H, edge);
-}
+static const float MSZ[8] = {18, 21, 21, 18, 27, 23, 23, 27};      /* small, simple monsters (bosses stay big) */
+static const unsigned ETYE[8] = {RGB(255, 60, 60), RGB(190, 255, 80), RGB(255, 70, 70), RGB(120, 230, 255), RGB(255, 150, 40), RGB(130, 255, 90), RGB(200, 220, 255), RGB(255, 50, 40)};
 
-/* the mage's magic circle: grows more intricate as the mage levels, and flares whenever a spell is cast */
-static void draw_circle(void) {
-    float lv = (float)(P.lvl > 70 ? 70 : P.lvl), R = 44.0f + lv * 1.0f + 10.0f * (circ_pulse > 0 ? circ_pulse : 0.0f), spin = (float)frame * 0.012f;
-    int a = 85 + (int)(80.0f * (circ_pulse > 0 ? circ_pulse : 0.0f)), L = P.lvl, k;
-    unsigned col = circ_col ? circ_col : RGB(170, 110, 255);
-    if (!GLOWING || lod >= 2) return;
-    halo(P.x, P.y + 4, R * 1.2f, col, 34 + (int)(30.0f * (circ_pulse > 0 ? circ_pulse : 0.0f)));
-    rune(P.x, P.y + 5, R, col, a, spin, 1 | 2);
-    if (L >= 8) rune(P.x, P.y + 5, R * 0.98f, lighten(col, 40), a - 25, spin * 1.3f, 4);
-    if (L >= 18) rune(P.x, P.y + 5, R * 0.82f, lighten(col, 70), a - 15, -spin * 1.1f, 8);
-    if (L >= 32) rune(P.x, P.y + 5, R * 1.3f, col, a - 35, -spin * 0.6f, 1 | 2);
-    if (L >= 48) {
-        rune(P.x, P.y + 5, R * 1.62f, col, a - 50, spin * 0.4f, 1 | 4);
-        for (k = 0; k < 8; k++) { float an = spin * 6.0f + (float)k * 0.7854f; spark(P.x + cosf(an) * R * 1.45f, P.y + 5 + sinf(an) * R * 1.45f * YSQ, 12, WHITE); }
-    }
-}
-
-static const struct { signed char x1, x2, y; unsigned col; float s; } BEYE[5] = {
-    {-5, 5, -11, RGB(100, 255, 140), 5}, {-5, 5, -17, RGB(255, 60, 40), 5}, {-4, -4, -6, RGB(255, 210, 60), 6}, {-6, 6, -12, RGB(110, 200, 255), 5}, {0, 0, -2, RGB(255, 40, 70), 9}
-};
-
-static void draw_enemy_body(int idx, const Enemy *e) {
+static void draw_enemy(int idx, const Enemy *e) {
     unsigned c = WHITE;
     int fl = (e->x > P.x) ? 1 : 0, fr = (int)(((frame >> 4) + (unsigned)idx) & 1u);
-    if (e->slow > 0) c = RGB(150, 210, 255);
-    if (e->burn > 0) c = RGB(255, 170, 110);
-    if (e->curse > 0) c = RGB(205, 150, 240);
+    if (e->slow > 0) c = RGB(150, 200, 255);
+    if (e->burn > 0) c = RGB(255, 150, 90);
+    if (e->curse > 0) c = RGB(190, 120, 240);
     if (e->boss) {
         int bi = e->type - 100;
         float bob = sinf((float)frame * 0.08f) * 2.0f;
@@ -2553,50 +2277,33 @@ static void draw_enemy_body(int idx, const Enemy *e) {
         wspr(SPR_BOSS + bi, e->x, e->y + bob, 64, 64, c, fl);
         return;
     }
-    if (e->type == 3) return;                                       /* wisps are pure light: drawn in the glow pass */
     {
         float k = e->r / ETY[e->type].r, sz;
-        if (k > 2.0f) k = 2.0f;
-        sz = 16.0f * k;
-        wspr(SPR_SHADOW, e->x, e->y + e->r * 0.8f, e->r * 2.4f, e->r, RGBA(0, 0, 0, 120), 0);
-        wspr(SPR_MOB + e->type * 2 + fr, e->x, e->y - e->r * 0.3f, sz, sz, c, fl);
+        if (k > 1.7f) k = 1.7f;
+        sz = MSZ[e->type] * k;
+        wspr(SPR_SHADOW, e->x, e->y + e->r * 0.9f, e->r * 2.2f, e->r * 0.9f, RGBA(0, 0, 0, 110), 0);
+        wspr(SPR_MOB + e->type * 2 + fr, e->x, e->y - e->r * 0.2f, sz, sz, c, fl);
     }
 }
-static void draw_enemy_glow(int idx, const Enemy *e) {              /* eyes, cores and flashes: lit even in the dark */
-    int fl = (e->x > P.x) ? 1 : 0, fr = (int)(((frame >> 4) + (unsigned)idx) & 1u);
+static void draw_enemy_glow(const Enemy *e) {           /* above the darkness: glowing eyes, boss aura, status sparks */
     if (e->boss) {
         int bi = e->type - 100;
-        float bob = sinf((float)frame * 0.08f) * 2.0f, sg = (float)(fl ? -1 : 1);
-        halo(e->x, e->y, 56.0f + 4.0f * sinf((float)frame * 0.1f), BOSSC[bi], e->t3 > 0 ? 170 : 85);
-        halo(e->x + sg * (float)BEYE[bi].x1, e->y + bob + (float)BEYE[bi].y, BEYE[bi].s * 2.4f, BEYE[bi].col, 220);
-        adot(e->x + sg * (float)BEYE[bi].x1, e->y + bob + (float)BEYE[bi].y, BEYE[bi].s * 0.4f, WHITE);
-        if (BEYE[bi].x2 != BEYE[bi].x1) { halo(e->x + sg * (float)BEYE[bi].x2, e->y + bob + (float)BEYE[bi].y, BEYE[bi].s * 2.4f, BEYE[bi].col, 220); adot(e->x + sg * (float)BEYE[bi].x2, e->y + bob + (float)BEYE[bi].y, BEYE[bi].s * 0.4f, WHITE); }
-        if (e->t3 > 0) halo(e->x, e->y, 80.0f, BOSSC[bi], 70);
-        if (e->flash > 0) halo(e->x, e->y, 40, WHITE, 150);
+        halo(e->x, e->y, 56.0f + 5.0f * sinf((float)frame * 0.1f), BOSSC[bi], e->t3 > 0 ? 130 : 60);
+        halo(e->x - 7, e->y - 4, 9, RGB(255, 40, 40), 220);
+        halo(e->x + 7, e->y - 4, 9, RGB(255, 40, 40), 220);
+        if (e->flash > 0) halo(e->x, e->y, 36, WHITE, 120);
         return;
     }
     {
-        float k = e->r / ETY[e->type].r, sz, cx, cy;
-        if (k > 2.0f) k = 2.0f;
-        sz = 16.0f * k; cx = e->x; cy = e->y - e->r * 0.3f;
-        if (e->type == 3) {                                          /* will-o-wisp */
-            halo(cx, cy, 15.0f * k, RGB(110, 210, 255), 110);
-            aspr(SPR_MOB + 6 + fr, cx, cy, sz, sz, RGBA(210, 245, 255, 215), fl);
-        } else {
-            const EDraw *d = &EDR[e->type];
-            float ey = cy + ((float)d->y + 0.5f - 8.0f) * k;
-            float x1 = cx + (((fl ? 15 - d->x1 : d->x1)) + 0.5f - 8.0f) * k, x2 = cx + (((fl ? 15 - d->x2 : d->x2)) + 0.5f - 8.0f) * k;
-            unsigned ec = e->curse > 0 ? RGB(230, 150, 255) : d->eye;
-            halo((x1 + x2) * 0.5f, ey, 6.5f * k + 1.0f, ec, 120);
-            adot(x1, ey, 1.1f * k + 0.2f, ec); adot(x2, ey, 1.1f * k + 0.2f, ec);
-            if (d->cx >= 0) {
-                float qx = cx + (((fl ? 15 - d->cx : d->cx)) + 0.5f - 8.0f) * k, qy = cy + ((float)d->cy + 0.5f - 8.0f) * k;
-                halo(qx, qy, 7.0f * k, d->eye, 150); adot(qx, qy, 1.4f * k, WHITE);
-            }
-        }
-        if (e->elite) halo(cx, cy, sz * 0.9f, RGB(255, 215, 60), 150);
-        if (e->flash > 0) halo(cx, cy, sz * 0.7f, WHITE, 180);
-        if (e->stun > 0) spark(e->x + ctab[(frame >> 1) & (RN - 1)] * 6.0f, e->y - e->r - 6, 10, RGB(255, 245, 110));
+        float k = e->r / ETY[e->type].r, sc, ey;
+        if (k > 1.7f) k = 1.7f;
+        sc = MSZ[e->type] * k / 16.0f;
+        ey = e->y - e->r * 0.2f - 2.4f * sc;
+        halo(e->x - 1.3f * sc, ey, 3.6f * sc + 1.5f, ETYE[e->type], 230);
+        halo(e->x + 1.3f * sc, ey, 3.6f * sc + 1.5f, ETYE[e->type], 230);
+        if (e->elite) halo(e->x, e->y, 10.0f * sc + 6.0f, RGB(255, 200, 60), 90);
+        if (e->flash > 0) halo(e->x, e->y, 8.0f * sc + 4.0f, WHITE, 160);
+        if (e->stun > 0) wspr(SPR_SPARK, e->x + ctab[(frame >> 1) & (RN - 1)] * 6.0f, e->y - e->r - 6, 10, 10, RGB(255, 245, 110), 0);
     }
 }
 static void draw_player(void) {
@@ -2604,94 +2311,114 @@ static void draw_player(void) {
     if (P.inv > 0 && (frame & 4)) return;
     wspr(SPR_SHADOW, P.x, P.y + 9, 22, 9, RGBA(0, 0, 0, 120), 0);
     wspr(SPR_CHAR + sel_char * 2 + f, P.x, P.y - 4, 32, 32, WHITE, P.fx_ < -0.2f ? 1 : 0);
+    if (P.flash > 0) halo(P.x, P.y - 4, 20, RGB(255, 60, 60), 170);
 }
-static void draw_lamp(void) {
-    if (SOLID) wspr(SPR_LAMP, lamp_x, lamp_y, 16, 16, WHITE, 0);
-    else if (GLOWING) {
-        float fl = 1.0f + 0.1f * sinf((float)frame * 0.5f);
-        halo(lamp_x, lamp_y + 1, 150.0f * fl, RGB(255, 165, 80), 46);                 /* warm light on the ground */
-        halo(lamp_x, lamp_y + 1, 70.0f * fl, RGB(255, 190, 110), 60);
-        halo(lamp_x, lamp_y + 1, 18.0f * fl, RGB(255, 225, 150), 200);
-        adot(lamp_x, lamp_y + 1, 2.2f, RGB(255, 250, 220));
-        if (P.flash > 0) halo(P.x, P.y - 4, 22, RGB(255, 70, 70), 190);
-    }
-}
-static void draw_gem(const Gem *g) {
+static void draw_gem(const Gem *g) {                    /* souls glow in the dark */
     int k = g->v > 40 ? 2 : (g->v > 8 ? 1 : 0);
     float bob = sinf((float)frame * 0.1f + g->x) * 1.2f;
-    static const unsigned gc[3] = {RGB(110, 230, 210), RGB(170, 120, 255), RGB(255, 200, 90)};
-    if (SOLID) wspr(SPR_GEM + k, g->x, g->y + bob, 14 + 4 * k, 14 + 4 * k, WHITE, 0);
-    else { halo(g->x, g->y + bob, 12.0f + 4.0f * (float)k, gc[k], 120); if (k == 2) spark(g->x, g->y + bob, 16, WHITE); }
+    unsigned gc = k == 2 ? RGB(255, 200, 100) : (k == 1 ? RGB(170, 130, 255) : RGB(130, 230, 200));
+    halo(g->x, g->y + bob, 9.0f + 3.0f * (float)k, gc, 110);
+    wspr(SPR_GEM + k, g->x, g->y + bob, 12 + 4 * k, 12 + 4 * k, WHITE, 0);
 }
 
-static void draw_orbit_all(void) {
-    int i;
-    if (P.sp[SP_ORBS]) draw_orbiters(SP_ORBS);
-    if (P.sp[SP_SPIRITS]) draw_orbiters(SP_SPIRITS);
-    if (P.sp[SP_SCYTHES]) draw_orbiters(SP_SCYTHES);
-    if (P.sp[SP_ASTRAL]) draw_orbiters(SP_ASTRAL);
-    if (P.sp[SP_FAMILIAR]) {
-        const SpellCalc *c = &Cs[SP_FAMILIAR];
-        for (i = 0; i < c->n; i++) {
-            float fx0, fy0;
-            fam_pos(i, c->n, &fx0, &fy0);
-            wspr(SPR_IMP + ((frame >> 3) & 1), fx0, fy0, 28, 28, WHITE, 0);
-            halo(fx0, fy0, 13, c->col, 120);
-        }
+/* the magic circle under the mage: grows and gains layers as the spells grow stronger */
+static void draw_magic_circle(void) {
+    int i, best = -1, pw = 0, f1 = (int)((frame >> 3) & 3u), f2 = 3 - (int)((frame >> 4) & 3u);
+    unsigned col;
+    float R, pulse = 1.0f + 0.03f * sinf((float)frame * 0.07f), sz, cy = P.y + 8.0f;
+    for (i = 0; i < NSP; i++) if (P.sp[i]) { pw += Cs[i].tier + 1; if (best < 0 || P.sp[i] > P.sp[best]) best = i; }
+    if (pw < 1) pw = 1;
+    col = best >= 0 ? mixcol(Cs[best].col, RGB(255, 235, 210), 0.3f) : RGB(220, 200, 255);
+    R = 44.0f + fminf2((float)pw, 40.0f) * 1.5f;
+    sz = 96.0f * R / 45.0f * pulse;
+    halo(P.x, cy, R * 1.1f, col, 55);
+    wspr(SPR_CIRCLE + f1, P.x, cy, sz, sz * 0.6f, with_alpha(col, 190), 0);
+    if (pw >= 6) wspr(SPR_CIRCLE + f2, P.x, cy, sz * 0.62f, sz * 0.62f * 0.6f, with_alpha(mixcol(col, WHITE, 0.45f), 170), 0);
+    if (pw >= 14) wspr(SPR_CIRCLE + ((f1 + 2) & 3), P.x, cy, sz * 1.25f, sz * 1.25f * 0.6f, with_alpha(col, 90), 0);
+    if (lod < 2) for (i = 0; i < 8; i++) {
+        float a = (float)frame * 0.02f + (float)i * 0.7854f;
+        wspr(SPR_SPARK, P.x + cosf(a) * R * 0.98f, cy + sinf(a) * R * 0.6f, 9, 9, with_alpha(WHITE, 200), 0);
     }
+}
+/* divine rays: long beams of light radiating from the mage */
+static void draw_rays(void) {
+    const SpellCalc *c = &Cs[SP_RAYS];
+    int i, j, t = c->tier, stepn;
+    float len = fminf2(190.0f * S.area * c->areaM * c->size, 270.0f), w = (5.0f + (float)t) * c->size;
+    for (i = 0; i < c->n; i++) {
+        float a = P.orbang * 0.45f + 6.2832f * (float)i / (float)c->n, ux = cosf(a), uy = sinf(a), stp = (6.0f + w * 0.5f) * (float)(1 + lod);
+        stepn = (int)(len / stp);
+        for (j = 1; j <= stepn; j++) {
+            float d = stp * (float)j, fade = 1.0f - 0.55f * d / len, px = P.x + ux * d, py = P.y + uy * d;
+            halo(px, py, w * 1.7f, c->col, (int)(120.0f * fade));
+            dot(px, py, w * 0.42f * fade + 0.8f, with_alpha(WHITE, (int)(230.0f * fade)));
+        }
+        wspr(SPR_SPARK, P.x + ux * len, P.y + uy * len, 18 + 2 * t, 18 + 2 * t, with_alpha(c->col, 230), 0);
+    }
+}
+/* the lantern the mage carries */
+static void draw_lantern(void) {
+    float bob = sinf((float)frame * 0.09f) * 2.5f, fl = 1.0f + 0.08f * sinf((float)frame * 0.37f) + 0.05f * sinf((float)frame * 0.83f);
+    float lx = P.x + 15.0f, ly = P.y - 15.0f + bob;
+    if (safe_mode) return;
+    halo(lx, ly, 30.0f * fl, RGB(255, 190, 90), 170);
+    halo(lx, ly, 12.0f, RGB(255, 240, 190), 200);
+    wspr(SPR_LANTERN + ((frame >> 4) & 1), lx, ly, 22, 22, WHITE, 0);
+}
+/* darkness with a soft pool of lantern light that follows the mage */
+static void draw_darkness(void) {
+    float R = 350.0f + 6.0f * sinf((float)frame * 0.09f) + 3.0f * sinf((float)frame * 0.23f);
+    float cx = (float)SCR_W / 2 + (P.x - camx), cy = (float)SCR_H / 2 + (P.y - camy);
+    gfx_rect(0, 0, SCR_W, SCR_H, RGBA(0, 0, 0, 78));                          /* the whole world is dim */
+    spr(SPR_GLOW, cx - 230.0f, cy - 160.0f, 460.0f, 320.0f, RGBA(255, 190, 110, 26), 0);   /* warm light on the ground */
+    spr(SPR_LAMP, cx - R, cy - R, R * 2.0f, R * 2.0f, RGBA(0, 0, 0, 236), 0);   /* clear near the mage, black far away */
 }
 
 static void draw_world(void) {
     int i;
     camx = P.x + sinf((float)frame * 1.9f) * shake * 0.5f;
     camy = P.y + cosf((float)frame * 2.3f) * shake * 0.5f;
-    lamp_x = P.x + (P.fx_ < -0.2f ? 11.0f : -11.0f) + sinf((float)frame * 0.09f) * 1.2f;
-    lamp_y = P.y - 8.0f + sinf((float)frame * 0.13f) * 1.5f;
     wcount = 0;
     if (safe_mode) lod = 2;
-    deco_left = lod == 0 ? 900 : (lod == 1 ? 300 : 60);
-    cur_blend = 0; cur_smooth = 0;
-
-    /* 1. the dim world, unlit: ground, props, mist, spell marks on the floor */
-    set_blend(0);
+    deco_left = lod == 0 ? 700 : (lod == 1 ? 160 : 0);
     if (safe_mode) { gfx_rect(0, 0, SCR_W, SCR_H, STG[sel_stage].bg); }
-    else { draw_ground(); draw_props(); draw_fog(); }
-    for (i = 0; i < MAX_FX; i++) if (FX[i].alive) draw_ground_fx(&FX[i]);
-    if (!safe_mode) { set_blend(1); draw_circle(); set_blend(0); }
-
-    /* 2. the creatures and the mage, still unlit (the darkness will fall on them) */
-    for (i = 0; i < MAX_G; i++) if (GM[i].alive) draw_gem(&GM[i]);
-    for (i = 0; i < MAX_E; i++) if (E[i].alive && E[i].y <= P.y) draw_enemy_body(i, &E[i]);
+    else { draw_ground(); draw_props(); }
+    for (i = 0; i < MAX_E; i++) if (E[i].alive && E[i].y <= P.y) draw_enemy(i, &E[i]);
     draw_player();
-    for (i = 0; i < MAX_E; i++) if (E[i].alive && E[i].y > P.y) draw_enemy_body(i, &E[i]);
-
-    /* 3. darkness, with a hole around the lamp */
-    draw_darkness();
-
-    /* 4. everything that makes its own light, on top of the darkness: solid parts, then glow */
-    set_blend(0);
-    draw_orbit_all();
-    for (i = 0; i < MAX_B; i++) if (BL[i].alive) dot(BL[i].x, BL[i].y, 3.0f, RGB(255, 150, 200));
-    for (i = 0; i < MAX_P; i++) if (PJ[i].alive) draw_proj(&PJ[i]);
-    for (i = 0; i < MAX_FX; i++) { const Fx *f = &FX[i]; if (f->alive && f->t >= 0) draw_top_fx(f); }
-    draw_lamp();
-
-    if (!safe_mode) {
-        set_blend(1);
-        for (i = 0; i < MAX_FX; i++) if (FX[i].alive) draw_ground_fx(&FX[i]);
-        if (P.sp[SP_AURA]) draw_aura();
-        for (i = 0; i < MAX_G; i++) if (GM[i].alive) draw_gem(&GM[i]);
-        for (i = 0; i < MAX_E; i++) if (E[i].alive) draw_enemy_glow(i, &E[i]);
-        draw_motes();
-        for (i = 0; i < MAX_B; i++) if (BL[i].alive) { halo(BL[i].x, BL[i].y, 10, RGB(255, 70, 140), 190); adot(BL[i].x, BL[i].y, 1.8f, WHITE); }
-        draw_orbit_all();
-        for (i = 0; i < MAX_P; i++) if (PJ[i].alive) draw_proj(&PJ[i]);
-        for (i = 0; i < MAX_FX; i++) { const Fx *f = &FX[i]; if (f->alive && f->t >= 0) draw_top_fx(f); }
-        draw_lamp();
-        if (flash_t > 0) gfx_rect(0, 0, SCR_W, SCR_H, RGBA(255, 245, 220, (int)(flash_t * 300.0f > 120.0f ? 120.0f : flash_t * 300.0f)));
-        set_blend(0);
+    for (i = 0; i < MAX_E; i++) if (E[i].alive && E[i].y > P.y) draw_enemy(i, &E[i]);
+    if (!safe_mode) { draw_atmosphere(); draw_darkness(); }
+    /* ---- everything below glows on top of the darkness ---- */
+    draw_magic_circle();
+    for (i = 0; i < MAX_FX; i++) if (FX[i].alive) draw_ground_fx(&FX[i]);
+    if (P.sp[SP_AURA]) draw_aura();
+    for (i = 0; i < MAX_G; i++) if (GM[i].alive) draw_gem(&GM[i]);
+    for (i = 0; i < MAX_E; i++) if (E[i].alive) draw_enemy_glow(&E[i]);
+    for (i = 0; i < MAX_B; i++)
+        if (BL[i].alive) { halo(BL[i].x, BL[i].y, 9, RGB(255, 60, 120), 200); dot(BL[i].x, BL[i].y, 3.0f, RGB(255, 160, 200)); }
+    if (P.sp[SP_RAYS]) draw_rays();
+    if (P.sp[SP_ORBS]) draw_orbiters(SP_ORBS);
+    if (P.sp[SP_SPIRITS]) draw_orbiters(SP_SPIRITS);
+    if (P.sp[SP_SCYTHES]) draw_orbiters(SP_SCYTHES);
+    if (P.sp[SP_ASTRAL]) draw_orbiters(SP_ASTRAL);
+    if (P.sp[SP_SWORDS]) draw_orbiters(SP_SWORDS);
+    if (P.sp[SP_FAMILIAR]) {
+        const SpellCalc *c = &Cs[SP_FAMILIAR];
+        for (i = 0; i < c->n; i++) {
+            float fx0, fy0;
+            fam_pos(i, c->n, &fx0, &fy0);
+            halo(fx0, fy0, 14, c->col, 110);
+            wspr(SPR_IMP + ((frame >> 3) & 1), fx0, fy0, 28, 28, WHITE, 0);
+        }
     }
-    lod = wcount > 2700 ? 2 : (wcount > 2000 ? 1 : 0);
+    for (i = 0; i < MAX_P; i++) if (PJ[i].alive) draw_proj(&PJ[i]);
+    for (i = 0; i < MAX_FX; i++) {
+        const Fx *f = &FX[i];
+        if (!f->alive || f->t < 0) continue;
+        draw_top_fx(f);
+    }
+    draw_lantern();
+    if (!safe_mode) draw_motes();
+    lod = wcount > 1800 ? 2 : (wcount > 1200 ? 1 : 0);
 }
 
 static void draw_hud(void) {

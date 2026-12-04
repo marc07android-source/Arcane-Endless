@@ -5,22 +5,12 @@
 #include <stdlib.h>
 static unsigned char fb[SCR_W * SCR_H * 3];
 static const unsigned *atlas;
-static int add_mode = 0, smooth_mode = 0;
-void gfx_blend(int m) { add_mode = m; }
-void gfx_smooth(int m) { smooth_mode = m; }
 void dbg_log(const char *m) { (void)m; }
 static void blend(int x, int y, unsigned c) {
     int a = (c >> 24) & 255;
     unsigned char *p;
     if (x < 0 || y < 0 || x >= SCR_W || y >= SCR_H || a == 0) return;
     p = &fb[(y * SCR_W + x) * 3];
-    if (add_mode) {
-        int v;
-        v = p[0] + (int)((c & 255) * a / 255); p[0] = (unsigned char)(v > 255 ? 255 : v);
-        v = p[1] + (int)(((c >> 8) & 255) * a / 255); p[1] = (unsigned char)(v > 255 ? 255 : v);
-        v = p[2] + (int)(((c >> 16) & 255) * a / 255); p[2] = (unsigned char)(v > 255 ? 255 : v);
-        return;
-    }
     p[0] = (unsigned char)(((c & 255) * a + p[0] * (255 - a)) / 255);
     p[1] = (unsigned char)((((c >> 8) & 255) * a + p[1] * (255 - a)) / 255);
     p[2] = (unsigned char)((((c >> 16) & 255) * a + p[2] * (255 - a)) / 255);
@@ -34,19 +24,6 @@ void gfx_sprite(int x, int y, int w, int h, int u, int v, int uw, int vh, unsign
         unsigned t, o; int a, r, g, b;
         if (flip) sx = uw - 1 - sx;
         t = atlas[(v + sy) * ATLAS_W + u + sx];
-        if (smooth_mode && uw > 1 && vh > 1) {                       /* bilinear, like GU_LINEAR */
-            float fx = ((i + 0.5f) * uw) / w - 0.5f, fy = ((j + 0.5f) * vh) / h - 0.5f, wx, wy; int x0, y0, x1, y1, ch; unsigned o2 = 0;
-            if (flip) fx = uw - 1 - fx;
-            if (fx < 0) fx = 0; if (fy < 0) fy = 0; if (fx > uw - 1) fx = (float)(uw - 1); if (fy > vh - 1) fy = (float)(vh - 1);
-            x0 = (int)fx; y0 = (int)fy; x1 = x0 + 1 < uw ? x0 + 1 : x0; y1 = y0 + 1 < vh ? y0 + 1 : y0; wx = fx - x0; wy = fy - y0;
-            for (ch = 0; ch < 4; ch++) {
-                unsigned sh = (unsigned)ch * 8;
-                float c00 = (float)((atlas[(v + y0) * ATLAS_W + u + x0] >> sh) & 255), c10 = (float)((atlas[(v + y0) * ATLAS_W + u + x1] >> sh) & 255);
-                float c01 = (float)((atlas[(v + y1) * ATLAS_W + u + x0] >> sh) & 255), c11 = (float)((atlas[(v + y1) * ATLAS_W + u + x1] >> sh) & 255);
-                o2 |= (unsigned)((c00 * (1 - wx) + c10 * wx) * (1 - wy) + (c01 * (1 - wx) + c11 * wx) * wy) << sh;
-            }
-            t = o2;
-        }
         a = (int)(((t >> 24) * (c >> 24)) / 255);
         r = (int)(((t & 255) * (c & 255)) / 255); g = (int)((((t >> 8) & 255) * ((c >> 8) & 255)) / 255); b = (int)((((t >> 16) & 255) * ((c >> 16) & 255)) / 255);
         o = ((unsigned)a << 24) | ((unsigned)b << 16) | ((unsigned)g << 8) | (unsigned)r;
